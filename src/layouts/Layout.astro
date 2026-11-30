@@ -1,0 +1,47 @@
+---
+import "../styles/global.css";
+import LangToggle from "../components/LangToggle";
+import EyeCursor from "../components/EyeCursor";
+import Nav from "../components/Nav";
+import Logo from "../components/Logo.astro";
+const { title = "Jesi Marz — Still becoming" } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@600&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Pantalla de carga con el logo -->
+    <div class="loader fixed inset-0 z-[100] grid place-items-center bg-[#f7eddc]" aria-hidden="true">
+      <div class="flex flex-col items-center gap-8">
+        <Logo class="loader-logo w-[min(70vw,26rem)]" />
+        <div class="w-48 h-3 rounded-full border-4 border-ink bg-paper overflow-hidden">
+          <div class="loader-bar h-full bg-tangerine"></div>
+        </div>
+      </div>
+    </div>
+
+    <EyeCursor client:load />
+    <Nav client:load />
+    <div class="fixed top-4 right-4 z-50"><LangToggle client:load /></div>
+    <slot />
+    <script>
+      import { dict } from "../i18n";
+      const apply = (lang: string) => {
+        document.documentElement.lang = lang;
+        document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
+          const v = (dict as any)[lang]?.[el.dataset.i18n!];
+          if (v) el.textContent = v;
+        });
+      };
+      apply(localStorage.getItem("lang") || "es");
+      window.addEventListener("lang-change", (e) => apply((e as CustomEvent<string>).detail));
+    </script>
+  </body>
+</html>

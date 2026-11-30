@@ -1,0 +1,72 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Logo from "../components/Logo.astro";
+import Stickers from "../components/Stickers";
+import TarotCard from "../components/TarotCard";
+import ProjectCarousel from "../components/ProjectCarousel";
+import Horoscope from "../components/Horoscope";
+
+const universes = [
+  { roman: "I", art: "🎨", color: "#ffc53d",
+    es: { name: "Gráfica", desc: "Carteles, lonas corpóreas, diseño y ploteo de vidrieras." },
+    en: { name: "Graphic", desc: "Signs, dimensional lettering, design and window vinyl." } },
+  { roman: "II", art: "📱", color: "#ff9cc8",
+    es: { name: "Redes", desc: "Contenido y estrategia para una cooperativa, un gym y una inmobiliaria." },
+    en: { name: "Social", desc: "Content and strategy for a housing co-op, a gym and a real estate agency." } },
+  { roman: "III", art: "🧊", color: "#ff6a13",
+    es: { name: "MARTE 3D", desc: "Decoración, iluminación y piezas personalizadas impresas en 3D." },
+    en: { name: "MARTE 3D", desc: "Home decor, lighting and custom 3D-printed pieces." } },
+  { roman: "IV", art: "🧵", color: "#7ea6d8",
+    es: { name: "Textil y cuero", desc: "Prendas, vestidos y carteras hechas a mano." },
+    en: { name: "Textile & leather", desc: "Handmade garments, dresses and bags." } },
+];
+---
+<Layout>
+  <!-- HERO: logo al centro + frases, sobre el collage de stickers -->
+  <section class="relative min-h-screen overflow-hidden bg-tangerine text-ink flex flex-col items-center justify-center text-center px-6 pt-24 pb-28">
+    <Stickers client:load />
+    <Logo class="pop z-20 w-[min(80vw,30rem)]" />
+    <h1 class="pop z-20 mt-2 font-display text-sun leading-none text-[clamp(3rem,9vw,7rem)] [-webkit-text-stroke:3px_var(--color-ink)] [text-shadow:5px_5px_0_var(--color-ink)]" style="animation-delay: calc(var(--intro) + 1.8s)">
+      Still becoming
+    </h1>
+    <p class="pop z-20 mt-6 -rotate-2 bg-bubble border-4 border-ink px-6 py-2 font-display text-xl md:text-3xl uppercase shadow-[5px_5px_0_var(--color-ink)]" style="animation-delay: calc(var(--intro) + 2.1s)" data-i18n="hero.tag">Creativity has no limits</p>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi" class="bg-sun text-ink px-6 py-24">
+    <div class="mx-auto max-w-5xl grid md:grid-cols-[1fr_18rem] gap-12 items-start">
+      <div class="max-w-[62ch]">
+        <h2 class="font-display text-6xl" data-i18n="about.title">Sobre mí</h2>
+        <p class="font-hand text-3xl mt-2 mb-8" data-i18n="about.sub">Creatividad, diseño e ideas en movimiento.</p>
+        {["p1","p2","p3","p4","p5"].map((p) => <p class="text-lg leading-relaxed mb-4" data-i18n={`about.${p}`}></p>)}
+      </div>
+      <div class="rotate-3 bg-paper border-4 border-ink p-3 pb-14 shadow-[8px_8px_0_var(--color-ink)]">
+        <div class="aspect-3/4 bg-sky grid place-items-center font-hand text-2xl" data-i18n="hero.photo">tu foto acá</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIVERSOS: cartas de tarot -->
+  <section id="universos" class="px-6 py-24">
+    <h2 class="font-display text-6xl text-center text-sun" data-i18n="uni.title">Mis universos</h2>
+    <p class="font-hand text-3xl text-center text-bubble mt-2 mb-12" data-i18n="uni.hint">Tocá las cartas</p>
+    <div class="mx-auto max-w-6xl flex flex-wrap justify-center gap-8">
+      {universes.map((u) => <TarotCard client:visible {...u} />)}
+    </div>
+  </section>
+
+  <!-- TRABAJOS -->
+  <section id="trabajos" class="bg-bubble text-ink py-24 overflow-hidden">
+    <h2 class="font-display text-6xl px-6" data-i18n="work.title">Trabajos</h2>
+    <p class="font-hand text-3xl px-6 mb-10" data-i18n="work.hint">Arrastrá para explorar</p>
+    <ProjectCarousel client:visible />
+  </section>
+
+  <!-- HORÓSCOPO (API externa) + CONTACTO -->
+  <section id="contacto" class="bg-sky text-ink px-6 pt-24 pb-32 text-center">
+    <h2 class="font-display text-5xl mb-8" data-i18n="stars.title">¿De qué signo sos?</h2>
+    <Horoscope client:visible />
+    <h2 class="font-display text-5xl mt-24" data-i18n="contact.title">¿Hacemos algo juntos?</h2>
+    <p class="font-hand text-3xl mt-4">@tu_usuario · tu@mail.com</p>
+  </section>
+</Layout>

@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1d1030;
+  --color-sun: #ffc53d;
+  --color-tangerine: #ff6a13;
+  --color-bubble: #ff9cc8;
+  --color-sky: #7ea6d8;
+  --color-cocoa: #7a4a24;
+  --color-paper: #f3e6cf;
+  --font-display: "Bagel Fat One", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
+
+:root { --intro: 2s; } /* cuánto dura la pantalla de carga antes de que arranque el collage */
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--color-ink); color: var(--color-paper); }
+
+/* Pantalla de carga: el logo aparece con rebote, se llena la barra y el telón sube */
+@keyframes loader-logo {
+  0%   { transform: scale(.3) rotate(-10deg); opacity: 0; }
+  60%  { transform: scale(1.08) rotate(3deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes loader-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes loader-out { to { transform: translateY(-100%); visibility: hidden; } }
+.loader { animation: loader-out .7s cubic-bezier(.7, 0, .2, 1) var(--intro) forwards; }
+.loader-logo { animation: loader-logo .9s cubic-bezier(.2, 1.4, .4, 1) .2s both; }
+.loader-bar { transform-origin: left; animation: loader-bar 1.5s ease-in-out .3s both; }
+
+/* Intro del collage: los stickers caen y se pegan, después aparecen el logo y las frases */
+@keyframes drop {
+  from { transform: translateY(-120vh) rotate(40deg); opacity: 0; }
+  to   { transform: translateY(0) rotate(var(--r, 0deg)); opacity: 1; }
+}
+@keyframes pop {
+  from { transform: scale(.4) rotate(-6deg); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+.sticker { animation: drop .9s cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(var(--intro) + var(--i) * .12s + .2s); touch-action: none; }
+.pop { animation: pop .8s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(var(--intro) + 1.5s); }
+@media (prefers-reduced-motion: reduce) {
+  :root { --intro: 0s; }
+  .loader { display: none; }
+  .sticker, .pop, .bob { animation: none; }
+}
+
+/* Cursor de ojo turco (solo con mouse) */
+html.eye-cursor, html.eye-cursor * { cursor: none !important; }
+
+/* Flote suave de las tarjetas del carrusel */
+@keyframes bob { 50% { translate: 0 -10px; } }
+.bob { animation: bob 3s ease-in-out infinite; animation-delay: var(--d, 0s); }
