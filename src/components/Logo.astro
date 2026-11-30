@@ -1,5 +1,6 @@
 ---
 // Muestra /public/logo.png. Para cambiar el logo, reemplazá ese archivo (mismo nombre).
+// La sombra oscura lo hace legible sobre fondos claros (beige/crema), aunque el logo sea amarillo.
 const { class: cls = "" } = Astro.props;
 ---
-<img src="/logo.png" alt="Jesi Marz" class={cls} draggable="false" />
+<img src="/logo.png" alt="Jesi Marz" class={cls} style="filter: drop-shadow(4px 4px 0 #1d1030)" draggable="false" />

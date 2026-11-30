@@ -22,14 +22,12 @@ const universes = [
 ];
 ---
 <Layout>
-  <!-- HERO: logo al centro + frases, sobre el collage de stickers -->
-  <section class="relative min-h-screen overflow-hidden bg-tangerine text-ink flex flex-col items-center justify-center text-center px-6 pt-24 pb-28">
+  <!-- HERO: logo al centro + frases discretas, sobre el collage de stickers -->
+  <section class="relative min-h-screen overflow-hidden bg-paper text-ink flex flex-col items-center justify-center text-center px-6 pt-24 pb-28">
     <Stickers client:load />
     <Logo class="pop z-20 w-[min(80vw,30rem)]" />
-    <h1 class="pop z-20 mt-2 font-display text-sun leading-none text-[clamp(3rem,9vw,7rem)] [-webkit-text-stroke:3px_var(--color-ink)] [text-shadow:5px_5px_0_var(--color-ink)]" style="animation-delay: calc(var(--intro) + 1.8s)">
-      Still becoming
-    </h1>
-    <p class="pop z-20 mt-6 -rotate-2 bg-bubble border-4 border-ink px-6 py-2 font-display text-xl md:text-3xl uppercase shadow-[5px_5px_0_var(--color-ink)]" style="animation-delay: calc(var(--intro) + 2.1s)" data-i18n="hero.tag">Creativity has no limits</p>
+    <h1 class="pop z-20 mt-6 font-hand text-4xl md:text-5xl" style="animation-delay: calc(var(--intro) + 1.8s)">Still becoming</h1>
+    <p class="pop z-20 mt-2 text-xs md:text-sm tracking-[.3em] uppercase text-ink/70" style="animation-delay: calc(var(--intro) + 2.1s)" data-i18n="hero.tag">Creativity has no limits</p>
   </section>
 
   <!-- SOBRE MÍ -->
@@ -41,7 +39,7 @@ const universes = [
         {["p1","p2","p3","p4","p5"].map((p) => <p class="text-lg leading-relaxed mb-4" data-i18n={`about.${p}`}></p>)}
       </div>
       <div class="rotate-3 bg-paper border-4 border-ink p-3 pb-14 shadow-[8px_8px_0_var(--color-ink)]">
-        <div class="aspect-3/4 bg-sky grid place-items-center font-hand text-2xl" data-i18n="hero.photo">tu foto acá</div>
+        <div class="aspect-[3/4] bg-sky grid place-items-center font-hand text-2xl" data-i18n="hero.photo">tu foto acá</div>
       </div>
     </div>
   </section>
