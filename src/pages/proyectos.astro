@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import { PageHeader, MoreProjects } from "../components/PageParts";
 import SushiShowcase from "../components/SushiShowcase";
 import FolletoShowcase from "../components/FolletoShowcase";
+import WebMockupShowcase from "../components/WebMockupShowcase";
 ---
 <Layout title="Proyectos — Jesi Marz">
   <PageHeader client:load
@@ -10,5 +11,6 @@ import FolletoShowcase from "../components/FolletoShowcase";
     en={{ title: "Projects", sub: "A bit of everything I do" }} />
   <SushiShowcase client:load />
   <FolletoShowcase client:visible />
+  <WebMockupShowcase client:visible />
   <MoreProjects client:visible />
 </Layout>
