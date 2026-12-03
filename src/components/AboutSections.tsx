@@ -114,3 +114,20 @@ export function Passion() {
     </section>
   );
 }
+
+// Disponibilidad laboral
+export function Availability() {
+  const { lang } = useLang();
+  const t = {
+    es: { tag: "Abierta a nuevas oportunidades", p: "Trabajo de manera freelance en contenido, diseño y más. Si tenés un proyecto, una marca o una idea, escribime.", phrase: "Las ideas toman forma cuando alguien se anima a empezarlas.", cta: "Escribime →" },
+    en: { tag: "Open to new opportunities", p: "I work freelance on content, design and more. If you have a project, a brand or an idea, write to me.", phrase: "Ideas take shape when someone dares to start them.", cta: "Write to me →" },
+  }[lang];
+  return (
+    <section className="bg-sky text-ink px-6 py-24 text-center">
+      <p className="inline-block -rotate-2 bg-sun border-4 border-ink px-5 py-1 font-display text-lg uppercase tracking-wide shadow-[4px_4px_0_var(--color-ink)]">✦ {t.tag}</p>
+      <p className="mx-auto mt-8 max-w-[48ch] text-xl leading-relaxed">{t.p}</p>
+      <p className="font-hand text-4xl mt-6">{t.phrase}</p>
+      <a href="/#contacto" className="mt-8 inline-block rounded-full border-4 border-ink bg-bubble px-6 py-2 font-display text-lg shadow-[4px_4px_0_var(--color-ink)] transition hover:-translate-y-1 hover:rotate-1">{t.cta}</a>
+    </section>
+  );
+}

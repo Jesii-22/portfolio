@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { PageHeader } from "../components/PageParts";
-import { Journey, Skills, Passion } from "../components/AboutSections";
+import { Journey, Skills, Availability, Passion } from "../components/AboutSections";
 ---
 <Layout title="Sobre mí — Jesi Marz">
   <PageHeader client:load
@@ -21,5 +21,6 @@ import { Journey, Skills, Passion } from "../components/AboutSections";
 
   <Journey client:visible />
   <Skills client:visible />
+  <Availability client:visible />
   <Passion client:visible />
 </Layout>

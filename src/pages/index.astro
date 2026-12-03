@@ -5,6 +5,7 @@ import Stickers from "../components/Stickers";
 import TarotCard from "../components/TarotCard";
 import ProjectCarousel from "../components/ProjectCarousel";
 import Horoscope from "../components/Horoscope";
+import Contact from "../components/Contact";
 import { AboutTeaser, ProjectsTeaser } from "../components/PageParts";
 
 const universes = [
@@ -53,11 +54,12 @@ const universes = [
     <ProjectCarousel client:visible />
   </section>
 
-  <!-- HORÓSCOPO (API externa) + CONTACTO -->
-  <section id="contacto" class="bg-sky text-ink px-6 pt-24 pb-32 text-center">
+  <!-- HORÓSCOPO (API externa) -->
+  <section id="horoscopo" class="bg-sky text-ink px-6 py-24 text-center">
     <h2 class="font-display text-5xl mb-8" data-i18n="stars.title">¿De qué signo sos?</h2>
     <Horoscope client:visible />
-    <h2 class="font-display text-5xl mt-24" data-i18n="contact.title">¿Hacemos algo juntos?</h2>
-    <p class="font-hand text-3xl mt-4">@tu_usuario · tu@mail.com</p>
   </section>
+
+  <!-- CONTACTO por sectores -->
+  <Contact client:visible />
 </Layout>
