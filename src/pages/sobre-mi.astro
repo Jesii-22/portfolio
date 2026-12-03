@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { PageHeader } from "../components/PageParts";
+import { Journey, Skills, Passion } from "../components/AboutSections";
+---
+<Layout title="Sobre mí — Jesi Marz">
+  <PageHeader client:load
+    es={{ title: "Sobre mí", sub: "Creatividad, diseño e ideas en movimiento." }}
+    en={{ title: "About me", sub: "Creativity, design and ideas in motion." }} />
+
+  <section class="bg-paper text-ink px-6 pb-24">
+    <div class="mx-auto max-w-5xl grid md:grid-cols-[1fr_18rem] gap-12 items-start">
+      <div class="max-w-[62ch]">
+        {["p1","p2","p3","p4","p5"].map((p) => <p class="text-lg leading-relaxed mb-4" data-i18n={`about.${p}`}></p>)}
+      </div>
+      <div class="rotate-3 bg-paper border-4 border-ink p-3 pb-14 shadow-[8px_8px_0_var(--color-ink)]">
+        <div class="aspect-3/4 bg-sky grid place-items-center font-hand text-2xl" data-i18n="hero.photo">tu foto acá</div>
+      </div>
+    </div>
+  </section>
+
+  <Journey client:visible />
+  <Skills client:visible />
+  <Passion client:visible />
+</Layout>

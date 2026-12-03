@@ -1,0 +1,12 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { PageHeader, MoreProjects } from "../components/PageParts";
+import SushiShowcase from "../components/SushiShowcase";
+---
+<Layout title="Proyectos — Jesi Marz">
+  <PageHeader client:load
+    es={{ title: "Proyectos", sub: "Un poco de todo lo que hago" }}
+    en={{ title: "Projects", sub: "A bit of everything I do" }} />
+  <SushiShowcase client:load />
+  <MoreProjects client:visible />
+</Layout>

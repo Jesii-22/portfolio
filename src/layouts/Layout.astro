@@ -12,6 +12,11 @@ const { title = "Jesi Marz — Still becoming" } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <!-- La pantalla de carga se muestra solo la primera vez que se entra en la sesión -->
+    <script is:inline>
+      if (sessionStorage.getItem("seen")) document.documentElement.classList.add("seen");
+      else sessionStorage.setItem("seen", "1");
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@600&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet" />

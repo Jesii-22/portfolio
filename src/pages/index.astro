@@ -5,7 +5,7 @@ import Stickers from "../components/Stickers";
 import TarotCard from "../components/TarotCard";
 import ProjectCarousel from "../components/ProjectCarousel";
 import Horoscope from "../components/Horoscope";
-import SushiShowcase from "../components/SushiShowcase";
+import { AboutTeaser, ProjectsTeaser } from "../components/PageParts";
 
 const universes = [
   { roman: "I", art: "🎨", color: "#ffc53d",
@@ -31,19 +31,8 @@ const universes = [
     <p class="pop z-20 mt-2 text-xs md:text-sm tracking-[.3em] uppercase text-ink/70" style="animation-delay: calc(var(--intro) + 2.1s)" data-i18n="hero.tag">Creativity has no limits</p>
   </section>
 
-  <!-- SOBRE MÍ -->
-  <section id="sobre-mi" class="bg-sun text-ink px-6 py-24">
-    <div class="mx-auto max-w-5xl grid md:grid-cols-[1fr_18rem] gap-12 items-start">
-      <div class="max-w-[62ch]">
-        <h2 class="font-display text-6xl" data-i18n="about.title">Sobre mí</h2>
-        <p class="font-hand text-3xl mt-2 mb-8" data-i18n="about.sub">Creatividad, diseño e ideas en movimiento.</p>
-        {["p1","p2","p3","p4","p5"].map((p) => <p class="text-lg leading-relaxed mb-4" data-i18n={`about.${p}`}></p>)}
-      </div>
-      <div class="rotate-3 bg-paper border-4 border-ink p-3 pb-14 shadow-[8px_8px_0_var(--color-ink)]">
-        <div class="aspect-[3/4] bg-sky grid place-items-center font-hand text-2xl" data-i18n="hero.photo">tu foto acá</div>
-      </div>
-    </div>
-  </section>
+  <!-- SOBRE MÍ (resumen) -->
+  <AboutTeaser client:visible />
 
   <!-- UNIVERSOS: cartas de tarot -->
   <section id="universos" class="px-6 py-24">
@@ -55,7 +44,7 @@ const universes = [
   </section>
 
   <!-- PROYECTO DESTACADO -->
-  <SushiShowcase client:visible />
+  <ProjectsTeaser client:visible />
 
   <!-- TRABAJOS -->
   <section id="trabajos" class="bg-bubble text-ink py-24 overflow-hidden">

@@ -15,6 +15,10 @@
 
 :root { --intro: 2s; } /* cuánto dura la pantalla de carga antes de que arranque el collage */
 
+/* Ya se vio la pantalla de carga en esta sesión: se saltea */
+html.seen .loader { display: none; }
+html.seen { --intro: 0s; }
+
 html { scroll-behavior: smooth; }
 body { font-family: var(--font-body); background: var(--color-ink); color: var(--color-paper); }
 
