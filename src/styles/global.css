@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default;
+  exclude: rootcolor;
+}
 
 @theme {
   --color-ink: #1d1030;

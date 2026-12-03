@@ -79,14 +79,16 @@ export default function SushiShowcase() {
         ))}
       </div>
 
-      {/* Vista ampliada */}
+      {/* Vista ampliada (modal de DaisyUI) */}
       {open !== null && (
-        <div className="fixed inset-0 z-90 grid place-items-center bg-ink/90 p-4" onClick={() => setOpen(null)} role="dialog" aria-modal="true">
-          <figure className="max-h-full text-center" onClick={(e) => e.stopPropagation()}>
-            <img src={base + tiles[open].src} alt={tiles[open].es} className="max-h-[80vh] max-w-full mx-auto rounded-xl border-4 border-paper" />
-            <figcaption className="mt-3 font-display text-2xl text-paper">{tiles[open][lang]}</figcaption>
-          </figure>
-          <button onClick={() => setOpen(null)} className="absolute top-4 right-4 font-display text-lg bg-sun text-ink border-4 border-ink rounded-full px-4 py-1">✕ {t.close}</button>
+        <div className="modal modal-open" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
+          <div className="modal-box max-w-3xl border-4 border-ink bg-paper p-4 text-center text-ink" onClick={(e) => e.stopPropagation()}>
+            <img src={base + tiles[open].src} alt={tiles[open].es} className="mx-auto max-h-[70vh] max-w-full rounded-xl border-4 border-ink" />
+            <p className="mt-3 font-display text-2xl">{tiles[open][lang]}</p>
+            <div className="modal-action justify-center">
+              <button onClick={() => setOpen(null)} className="rounded-full border-4 border-ink bg-sun px-5 py-1 font-display">✕ {t.close}</button>
+            </div>
+          </div>
         </div>
       )}
     </section>

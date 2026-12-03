@@ -124,7 +124,7 @@ export function Availability() {
   }[lang];
   return (
     <section className="bg-sky text-ink px-6 py-24 text-center">
-      <p className="inline-block -rotate-2 bg-sun border-4 border-ink px-5 py-1 font-display text-lg uppercase tracking-wide shadow-[4px_4px_0_var(--color-ink)]">✦ {t.tag}</p>
+      <span className="badge badge-lg -rotate-2 border-4 border-ink bg-sun px-5 py-4 font-display text-lg uppercase tracking-wide text-ink shadow-[4px_4px_0_var(--color-ink)]">✦ {t.tag}</span>
       <p className="mx-auto mt-8 max-w-[48ch] text-xl leading-relaxed">{t.p}</p>
       <p className="font-hand text-4xl mt-6">{t.phrase}</p>
       <a href="/#contacto" className="mt-8 inline-block rounded-full border-4 border-ink bg-bubble px-6 py-2 font-display text-lg shadow-[4px_4px_0_var(--color-ink)] transition hover:-translate-y-1 hover:rotate-1">{t.cta}</a>

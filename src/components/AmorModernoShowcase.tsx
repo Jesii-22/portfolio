@@ -86,11 +86,13 @@ export default function AmorModernoShowcase() {
         <h3 className="text-center font-display text-4xl">{t.episodes}</h3>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {episodes.map((e, i) => (
-            <article key={e.n} className="flex flex-col rounded-3xl border-4 border-[#f42d2e] bg-[#fdebbe] p-5 shadow-[6px_6px_0_#f42d2e] rotate-(--r) transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:rotate-0 hover:-translate-y-2" style={{ ["--r" as string]: `${i % 2 ? 1.5 : -1.5}deg` }}>
+            <article key={e.n} className="card rounded-3xl border-4 border-[#f42d2e] bg-[#fdebbe] shadow-[6px_6px_0_#f42d2e] rotate-(--r) transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:rotate-0 hover:-translate-y-2" style={{ ["--r" as string]: `${i % 2 ? 1.5 : -1.5}deg` }}>
+              <div className="card-body p-5">
               <p className="font-hand text-2xl">{t.episode} {e.n}</p>
               {e.title && <h4 className="font-display text-2xl leading-tight">{e.title[lang]}</h4>}
               <p className="mt-2 text-[#8a1c1d]">{e.text[lang]}</p>
-              <p className="mt-auto pt-4 text-sm font-semibold">{t.theory} <span className="rounded-full bg-[#f42d2e] px-3 py-0.5 text-white">{e.theory}</span></p>
+              <p className="mt-auto pt-4 text-sm font-semibold">{t.theory} <span className="badge border-0 bg-[#f42d2e] text-white">{e.theory}</span></p>
+              </div>
             </article>
           ))}
         </div>
@@ -109,10 +111,16 @@ export default function AmorModernoShowcase() {
         </div>
       </div>
 
+      {/* Vista ampliada (modal de DaisyUI) */}
       {open !== null && (
-        <div className="fixed inset-0 z-90 grid place-items-center bg-black/85 p-4" onClick={() => setOpen(null)} role="dialog" aria-modal="true">
-          <img src={base + posts[open].src} alt={posts[open].es} className="max-h-[88vh] max-w-full rounded-xl border-4 border-[#fdebbe]" onClick={(e) => e.stopPropagation()} />
-          <button onClick={() => setOpen(null)} className="absolute right-4 top-4 rounded-full border-4 border-black bg-[#fdebbe] px-4 py-1 font-display text-black">✕ {t.close}</button>
+        <div className="modal modal-open" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
+          <div className="modal-box max-w-2xl border-4 border-[#f42d2e] bg-[#fdebbe] p-4 text-center text-[#f42d2e]" onClick={(e) => e.stopPropagation()}>
+            <img src={base + posts[open].src} alt={posts[open].es} className="mx-auto max-h-[70vh] max-w-full rounded-xl border-4 border-[#f42d2e]" />
+            <p className="mt-3 font-display text-2xl">{posts[open][lang]}</p>
+            <div className="modal-action justify-center">
+              <button onClick={() => setOpen(null)} className="rounded-full border-4 border-[#f42d2e] bg-[#ffaabf] px-5 py-1 font-display">✕ {t.close}</button>
+            </div>
+          </div>
         </div>
       )}
     </section>

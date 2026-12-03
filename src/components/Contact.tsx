@@ -35,12 +35,13 @@ export default function Contact() {
     <section id="contacto" className="bg-ink text-paper px-6 pt-24 pb-32">
       <div className="text-center">
         <h2 className="font-display text-6xl text-sun">{t.title}</h2>
-        <p className="mt-4 inline-block -rotate-2 bg-bubble text-ink border-4 border-paper px-5 py-1 font-display text-lg uppercase tracking-wide">✦ {t.open}</p>
+        <div className="mt-4"><span className="badge badge-lg -rotate-2 border-4 border-paper bg-bubble px-5 py-4 font-display text-lg uppercase tracking-wide text-ink">✦ {t.open}</span></div>
         <p className="font-hand text-4xl mt-6">{t.phrase}</p>
       </div>
       <div className="mx-auto mt-14 grid max-w-6xl gap-8 md:grid-cols-3">
         {cards.map((c, i) => (
-          <article key={c.name} className="flex flex-col rounded-3xl border-4 border-paper p-6 text-ink shadow-[8px_8px_0_var(--color-sun)] rotate-(--r) transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:rotate-0 hover:-translate-y-2" style={{ background: c.bg, ["--r" as string]: `${i === 1 ? 1 : i === 0 ? -1.5 : 1.5}deg` }}>
+          <article key={c.name} className="card rounded-3xl border-4 border-paper text-ink shadow-[8px_8px_0_var(--color-sun)] rotate-(--r) transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:rotate-0 hover:-translate-y-2" style={{ background: c.bg, ["--r" as string]: `${i === 1 ? 1 : i === 0 ? -1.5 : 1.5}deg` }}>
+            <div className="card-body p-6">
             <div className="grid h-36 place-items-center">
               <img src={c.logo} alt={c.name} className="max-h-full max-w-[80%] object-contain" style={c.shadow ? { filter: "drop-shadow(3px 3px 0 #1d1030)" } : undefined} />
             </div>
@@ -54,6 +55,7 @@ export default function Contact() {
                 </li>
               ))}
             </ul>
+            </div>
           </article>
         ))}
       </div>

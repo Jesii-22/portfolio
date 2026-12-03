@@ -29,12 +29,12 @@ export function AboutTeaser() {
           <h2 className="font-display text-6xl">{t.title}</h2>
           <p className="text-xl leading-relaxed mt-4 max-w-[48ch]">{t.p}</p>
           <ul className="flex flex-wrap gap-2 mt-6">
-            {t.chips.map((c) => <li key={c} className="font-display bg-paper border-4 border-ink rounded-full px-4 py-1">{c}</li>)}
+            {t.chips.map((c) => <li key={c} className="badge badge-lg border-4 border-ink bg-paper px-4 py-4 font-display">{c}</li>)}
           </ul>
           <a href="/sobre-mi" className={`${btn} bg-bubble mt-8`}>{t.more}</a>
         </div>
         <div className="rotate-3 bg-paper border-4 border-ink p-3 pb-12 shadow-[8px_8px_0_var(--color-ink)]">
-          <div className="aspect-3/4 bg-sky grid place-items-center font-hand text-2xl">{t.photo}</div>
+          <div className="aspect-[3/4] bg-sky grid place-items-center font-hand text-2xl">{t.photo}</div>
         </div>
       </div>
     </section>
