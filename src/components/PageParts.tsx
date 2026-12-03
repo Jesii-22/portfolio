@@ -34,7 +34,7 @@ export function AboutTeaser() {
           <a href="/sobre-mi" className={`${btn} bg-bubble mt-8`}>{t.more}</a>
         </div>
         <div className="rotate-3 bg-paper border-4 border-ink p-3 pb-12 shadow-[8px_8px_0_var(--color-ink)]">
-          <div className="aspect-[3/4] bg-sky grid place-items-center font-hand text-2xl">{t.photo}</div>
+          <div className="aspect-3/4 bg-sky grid place-items-center font-hand text-2xl">{t.photo}</div>
         </div>
       </div>
     </section>

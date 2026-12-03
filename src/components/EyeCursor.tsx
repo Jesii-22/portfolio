@@ -33,7 +33,7 @@ export default function EyeCursor() {
 
   if (!on) return null;
   return (
-    <div ref={ref} className="fixed top-0 left-0 z-[9999] pointer-events-none will-change-transform" aria-hidden="true">
+    <div ref={ref} className="fixed top-0 left-0 z-9999 pointer-events-none will-change-transform" aria-hidden="true">
       <svg width="40" height="40" viewBox="0 0 40 40">
         <circle cx="20" cy="20" r="19" fill="#1c3f9e" stroke="#1d1030" strokeWidth="2" />
         <circle cx="20" cy="20" r="13" fill="#fff" />

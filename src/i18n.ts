@@ -14,10 +14,9 @@ export const dict = {
     "uni.hint": "Tocá las cartas",
     "work.title": "Trabajos",
     "work.hint": "Arrastrá para explorar",
-    "stars.title": "Tu Leo del día",
-    "stars.btn": "Ver horóscopo",
-    "stars.loading": "Consultando los astros…",
-    "stars.error": "Hoy los astros no respondieron. Probá de nuevo en un rato.",
+    "stars.title": "¿De qué signo sos?",
+    "stars.btn": "Otra frase",
+
     "contact.title": "¿Hacemos algo juntos?",
   },
   en: {
@@ -35,10 +34,9 @@ export const dict = {
     "uni.hint": "Tap the cards",
     "work.title": "Work",
     "work.hint": "Drag to explore",
-    "stars.title": "Your Leo of the day",
-    "stars.btn": "Read horoscope",
-    "stars.loading": "Asking the stars…",
-    "stars.error": "The stars didn't answer today. Try again in a bit.",
+    "stars.title": "What's your sign?",
+    "stars.btn": "Another one",
+
     "contact.title": "Shall we make something together?",
   },
 } as const;

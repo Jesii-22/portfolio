@@ -81,7 +81,7 @@ export default function SushiShowcase() {
 
       {/* Vista ampliada */}
       {open !== null && (
-        <div className="fixed inset-0 z-[90] grid place-items-center bg-ink/90 p-4" onClick={() => setOpen(null)} role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-90 grid place-items-center bg-ink/90 p-4" onClick={() => setOpen(null)} role="dialog" aria-modal="true">
           <figure className="max-h-full text-center" onClick={(e) => e.stopPropagation()}>
             <img src={base + tiles[open].src} alt={tiles[open].es} className="max-h-[80vh] max-w-full mx-auto rounded-xl border-4 border-paper" />
             <figcaption className="mt-3 font-display text-2xl text-paper">{tiles[open][lang]}</figcaption>
