@@ -2,8 +2,8 @@ import { useEffect, useRef } from "react";
 
 const colors = ["#ff6a13", "#ffc53d", "#ff9cc8", "#7ea6d8", "#7a4a24"];
 const base = [
-  ["Gráfica", "🎨"], ["Redes", "📱"], ["MARTE 3D", "🧊"], ["Textil", "🧵"],
-  ["Cuero", "👜"], ["Facultad", "🎓"], ["Audiovisual", "🎬"], ["Marca", "✨"],
+  ["Gráfica", "🎨"], ["Redes", "📱"], ["MARTE 3D", "🧊"], ["Web & UI", "💻"],
+  ["Cartelería", "🪧"], ["Audiovisual", "🎬"], ["Facultad", "🎓"], ["Marca", "✨"],
 ].map(([name, emoji], i) => ({ name, emoji, color: colors[i % colors.length] }));
 const loop = [...base, ...base]; // duplicado para el scroll infinito
 

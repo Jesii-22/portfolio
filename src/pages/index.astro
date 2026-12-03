@@ -5,6 +5,7 @@ import Stickers from "../components/Stickers";
 import TarotCard from "../components/TarotCard";
 import ProjectCarousel from "../components/ProjectCarousel";
 import Horoscope from "../components/Horoscope";
+import SushiShowcase from "../components/SushiShowcase";
 
 const universes = [
   { roman: "I", art: "🎨", color: "#ffc53d",
@@ -16,9 +17,9 @@ const universes = [
   { roman: "III", art: "🧊", color: "#ff6a13",
     es: { name: "MARTE 3D", desc: "Decoración, iluminación y piezas personalizadas impresas en 3D." },
     en: { name: "MARTE 3D", desc: "Home decor, lighting and custom 3D-printed pieces." } },
-  { roman: "IV", art: "🧵", color: "#7ea6d8",
-    es: { name: "Textil y cuero", desc: "Prendas, vestidos y carteras hechas a mano." },
-    en: { name: "Textile & leather", desc: "Handmade garments, dresses and bags." } },
+  { roman: "IV", art: "💻", color: "#7ea6d8",
+    es: { name: "Web y UI", desc: "Sitios, interfaces y prototipos en Figma y Adobe XD." },
+    en: { name: "Web & UI", desc: "Websites, interfaces and prototypes in Figma and Adobe XD." } },
 ];
 ---
 <Layout>
@@ -52,6 +53,9 @@ const universes = [
       {universes.map((u) => <TarotCard client:visible {...u} />)}
     </div>
   </section>
+
+  <!-- PROYECTO DESTACADO -->
+  <SushiShowcase client:visible />
 
   <!-- TRABAJOS -->
   <section id="trabajos" class="bg-bubble text-ink py-24 overflow-hidden">
