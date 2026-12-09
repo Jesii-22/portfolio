@@ -5,22 +5,22 @@ const wa = (n: string) => `https://wa.me/549${n}`;
 const cards: { name: string; logo: string; bg: string; shadow?: boolean; es: string; en: string; links: Link[] }[] = [
   { name: "Jesi Marz", logo: "/logo.png", bg: "#ff9cc8", shadow: true, es: "Diseño, contenido y redes", en: "Design, content & social",
     links: [
-      { icon: "💬", label: "11 2644-4064", href: wa("1126444064") },
-      { icon: "📸", label: "@jesii.marz", href: "https://instagram.com/jesii.marz" },
-      { icon: "✉️", label: "jesimarzeniuk@gmail.com", href: "mailto:jesimarzeniuk@gmail.com" },
+      { icon: "/logos/whatsapp.png", label: "11 2644-4064", href: wa("1126444064") },
+      { icon: "/logos/instagram.png", label: "@jesii.marz", href: "https://instagram.com/jesii.marz" },
+      { icon: "/logos/gmail.png", label: "jesimarzeniuk@gmail.com", href: "mailto:jesimarzeniuk@gmail.com" },
     ] },
   { name: "MARTE estudio", logo: "/logos/marte.png", bg: "#f3e6cf", es: "Impresión 3D", en: "3D printing",
     links: [
-      { icon: "💬", label: "Jesi · 11 2644-4064", href: wa("1126444064") },
-      { icon: "💬", label: "Santiago · 11 3341-8563", href: wa("1133418563") },
-      { icon: "📸", label: "@marte.estudi0", href: "https://instagram.com/marte.estudi0" },
-      { icon: "✉️", label: "mutuo.3d@gmail.com", href: "mailto:mutuo.3d@gmail.com" },
+      { icon: "/logos/whatsapp.png", label: "Jesi · 11 2644-4064", href: wa("1126444064") },
+      { icon: "/logos/whatsapp.png", label: "Santiago · 11 3341-8563", href: wa("1133418563") },
+      { icon: "/logos/instagram.png", label: "@marte.estudi0", href: "https://instagram.com/marte.estudi0" },
+      { icon: "/logos/gmail.png", label: "mutuo.3d@gmail.com", href: "mailto:mutuo.3d@gmail.com" },
     ] },
   { name: "La Mancha Publicidad", logo: "/logos/lamancha.png", bg: "#ffc53d", es: "Gráfica y publicidad", en: "Graphic & advertising",
     links: [
-      { icon: "💬", label: "11 2644-4064", href: wa("1126444064") },
-      { icon: "📸", label: "@lamancha92.2", href: "https://instagram.com/lamancha92.2" },
-      { icon: "✉️", label: "lamancha922@gmail.com", href: "mailto:lamancha922@gmail.com" },
+      { icon: "/logos/whatsapp.png", label: "11 2644-4064", href: wa("1126444064") },
+      { icon: "/logos/instagram.png", label: "@lamancha92.2", href: "https://instagram.com/lamancha92.2" },
+      { icon: "/logos/gmail.png", label: "lamancha922@gmail.com", href: "mailto:lamancha922@gmail.com" },
     ] },
 ];
 
@@ -50,7 +50,7 @@ export default function Contact() {
               {c.links.map((l) => (
                 <li key={l.href + l.label}>
                   <a href={l.href} target={l.href.startsWith("mailto") ? undefined : "_blank"} rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border-4 border-ink bg-paper px-4 py-1 text-sm font-semibold break-all transition hover:-translate-y-0.5 hover:bg-white">
-                    <span aria-hidden="true">{l.icon}</span>{l.label}
+                    <img src={l.icon} alt="" aria-hidden="true" className="h-6 w-6 shrink-0 object-contain" />{l.label}
                   </a>
                 </li>
               ))}

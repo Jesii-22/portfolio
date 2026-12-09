@@ -5,7 +5,7 @@ const colors = ["#ff6a13", "#ffc53d", "#ff9cc8", "#7ea6d8", "#7a4a24"];
 const base = [
   ["Diseño", "Design", "🎨", "/proyectos#sushi"],
   ["Redes", "Social", "📱", "/proyectos#mas"],
-  ["MARTE 3D", "MARTE 3D", "🧊", "/proyectos#mas"],
+  ["MARTE 3D", "MARTE 3D", "🧊", "/proyectos#marte"],
   ["Web & UI", "Web & UI", "💻", "/proyectos#palabreandonos"],
   ["Cartelería", "Signage", "🪧", "/proyectos#grafica"],
   ["Multimedial", "Multimedia", "🎬", "/proyectos#mas"],

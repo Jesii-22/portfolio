@@ -50,7 +50,7 @@ const picks: Pick[] = [
   { id: "palabreandonos", img: "/trabajos/palabreandonos/home.jpg", es: "Palabreándonos", en: "Palabreándonos", tagEs: "Diseño web", tagEn: "Web design", x: "60%", y: "12%", w: "36%", ratio: "4 / 3", r: -3, pos: "50% 0%", zoom: 1, shape: "rounded-xl", browser: true },
   { id: "underrock", img: "/trabajos/underrock/solucion.jpg", es: "UnderRock", en: "UnderRock", tagEs: "App UX/UI", tagEn: "UX/UI app", x: "8%", y: "54%", w: "28%", ratio: "1 / 1", r: 3, pos: "50% 40%", zoom: 1.3, shape: "rounded-[2rem]" },
   { id: "amor-moderno", img: "/trabajos/amor-moderno/post-3.jpg", es: "Amor moderno", en: "Amor moderno", tagEs: "Podcast", tagEn: "Podcast", x: "42%", y: "52%", w: "28%", ratio: "1 / 1", r: -4, pos: "50% 50%", zoom: 1.05, shape: "rounded-full" },
-  { id: "mas", es: "Más por venir", en: "More to come", tagEs: "3D, redes, video…", tagEn: "3D, social, video…", x: "74%", y: "58%", w: "22%", ratio: "1 / 1", r: 5, shape: "rounded-3xl", mystery: true },
+  { id: "mas", es: "Más por venir", en: "More to come", tagEs: "Redes y video", tagEn: "Social & video", x: "74%", y: "58%", w: "22%", ratio: "1 / 1", r: 5, shape: "rounded-3xl", mystery: true },
 ];
 const rnd = (n: number) => (Math.random() * 2 - 1) * n;
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -150,7 +150,7 @@ export function ProjectsTeaser() {
 export function MoreProjects() {
   const { lang } = useLang();
   const cats = [
-    ["🧊", "MARTE 3D", "MARTE 3D"], ["📱", "Redes", "Social"], ["🎬", "Video", "Video"],
+    ["📱", "Redes y video", "Social & video"],
   ];
   return (
     <section id="mas" className="px-6 py-24">
