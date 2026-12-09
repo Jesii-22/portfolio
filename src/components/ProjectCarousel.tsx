@@ -6,8 +6,8 @@ const base = [
   ["Diseño", "Design", "🎨", "/proyectos#sushi"],
   ["Redes", "Social", "📱", "/proyectos#mas"],
   ["MARTE 3D", "MARTE 3D", "🧊", "/proyectos#mas"],
-  ["Web & UI", "Web & UI", "💻", "/proyectos#mas"],
-  ["Cartelería", "Signage", "🪧", "/proyectos#mas"],
+  ["Web & UI", "Web & UI", "💻", "/proyectos#palabreandonos"],
+  ["Cartelería", "Signage", "🪧", "/proyectos#grafica"],
   ["Multimedial", "Multimedia", "🎬", "/proyectos#mas"],
 ].map(([es, en, emoji, href], i) => ({ es, en, emoji, href, color: colors[i % colors.length] }));
 const loop = [...base, ...base]; // duplicado para el scroll infinito
