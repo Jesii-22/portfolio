@@ -5,6 +5,10 @@ import EyeCursor from "../components/EyeCursor";
 import Nav from "../components/Nav";
 import Logo from "../components/Logo.astro";
 const { title = "Jesi Marz — Still becoming" } = Astro.props;
+const description = "Portfolio de Jesica Marz, diseñadora multimedial: gráfica, redes, web, video e impresión 3D. Creativity has no limits.";
+// Imagen que aparece al compartir el link (WhatsApp, Instagram, LinkedIn…). Necesita la dirección completa del sitio.
+const ogImage = Astro.site ? new URL("/og.png", Astro.site).href : "/og.png";
+const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.pathname;
 ---
 <!doctype html>
 <html lang="es">
@@ -12,6 +16,21 @@ const { title = "Jesi Marz — Still becoming" } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f7eddc" />
+    <!-- Vista previa al compartir -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:locale" content="es_AR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     <!-- La pantalla de carga se muestra solo la primera vez que se entra en la sesión -->
     <script is:inline>
       if (sessionStorage.getItem("seen")) document.documentElement.classList.add("seen");

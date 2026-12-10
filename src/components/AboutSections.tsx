@@ -123,15 +123,18 @@ export function Passion() {
 export function Availability() {
   const { lang } = useLang();
   const t = {
-    es: { tag: "Abierta a nuevas oportunidades", p: "Trabajo de manera freelance en contenido, diseño y más. Si tenés un proyecto, una marca o una idea, escribime.", phrase: "Las ideas toman forma cuando alguien se anima a empezarlas.", cta: "Escribime →" },
-    en: { tag: "Open to new opportunities", p: "I work freelance on content, design and more. If you have a project, a brand or an idea, write to me.", phrase: "Ideas take shape when someone dares to start them.", cta: "Write to me →" },
+    es: { tag: "Abierta a nuevas oportunidades", p: "Trabajo de manera freelance en contenido, diseño y más. Si tenés un proyecto, una marca o una idea, escribime.", phrase: "Las ideas toman forma cuando alguien se anima a empezarlas.", cta: "Escribime →", cv: "Descargar CV ↓" },
+    en: { tag: "Open to new opportunities", p: "I work freelance on content, design and more. If you have a project, a brand or an idea, write to me.", phrase: "Ideas take shape when someone dares to start them.", cta: "Write to me →", cv: "Download CV ↓" },
   }[lang];
   return (
     <section className="bg-sky text-ink px-6 py-24 text-center">
       <span className="badge badge-lg -rotate-2 border-4 border-ink bg-sun px-5 py-4 font-display text-lg uppercase tracking-wide text-ink shadow-[4px_4px_0_var(--color-ink)]">✦ {t.tag}</span>
       <p className="mx-auto mt-8 max-w-[48ch] text-xl leading-relaxed">{t.p}</p>
       <p className="font-hand text-4xl mt-6">{t.phrase}</p>
-      <a href="/#contacto" className="mt-8 inline-block rounded-full border-4 border-ink bg-bubble px-6 py-2 font-display text-lg shadow-[4px_4px_0_var(--color-ink)] transition hover:-translate-y-1 hover:rotate-1">{t.cta}</a>
+      <div className="mt-8 flex flex-wrap justify-center gap-4">
+        <a href="/#contacto" className="inline-block rounded-full border-4 border-ink bg-bubble px-6 py-2 font-display text-lg shadow-[4px_4px_0_var(--color-ink)] transition hover:-translate-y-1 hover:rotate-1">{t.cta}</a>
+        <a href="/cv-jesica-marz.pdf" download className="inline-block rounded-full border-4 border-ink bg-paper px-6 py-2 font-display text-lg shadow-[4px_4px_0_var(--color-ink)] transition hover:-translate-y-1 hover:-rotate-1">{t.cv}</a>
+      </div>
     </section>
   );
 }

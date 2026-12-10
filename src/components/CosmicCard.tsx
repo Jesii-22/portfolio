@@ -9,6 +9,18 @@ import { signs } from "../horoscope";
 type Art = { url: string; title: string; artist: string };
 const rand = (n: number) => Math.floor(Math.random() * n);
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+// Orden cronológico: cada signo va con el número del mes en que termina (Leo termina en agosto → VIII).
+// Los números son posiciones en signs (Aries = 0 … Piscis = 11).
+const ORDER = [9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8];
+// Fechas de cada signo, en el orden de signs (Aries → Piscis)
+const DATES: { es: string; en: string }[] = [
+  { es: "21 mar – 19 abr", en: "Mar 21 – Apr 19" }, { es: "20 abr – 20 may", en: "Apr 20 – May 20" },
+  { es: "21 may – 20 jun", en: "May 21 – Jun 20" }, { es: "21 jun – 22 jul", en: "Jun 21 – Jul 22" },
+  { es: "23 jul – 22 ago", en: "Jul 23 – Aug 22" }, { es: "23 ago – 22 sep", en: "Aug 23 – Sep 22" },
+  { es: "23 sep – 22 oct", en: "Sep 23 – Oct 22" }, { es: "23 oct – 21 nov", en: "Oct 23 – Nov 21" },
+  { es: "22 nov – 21 dic", en: "Nov 22 – Dec 21" }, { es: "22 dic – 19 ene", en: "Dec 22 – Jan 19" },
+  { es: "20 ene – 18 feb", en: "Jan 20 – Feb 18" }, { es: "19 feb – 20 mar", en: "Feb 19 – Mar 20" },
+];
 
 // Mismo orden que signs (Aries → Piscis): palabra para buscar arte, elemento y color base
 const extra: { q: string; el: 0 | 1 | 2 | 3; hex: string }[] = [
@@ -128,9 +140,10 @@ export default function CosmicCard() {
             {s && sign !== null && (
               <>
                 <div className="flex items-center justify-between font-display text-lg">
-                  <span>{ROMAN[sign]}</span>
+                  <span>{ROMAN[ORDER.indexOf(sign)]}</span>
                   <span>{s.sym} {s[lang]}</span>
                 </div>
+                <p className="text-right text-xs font-semibold uppercase tracking-wider opacity-70">{DATES[sign][lang]}</p>
                 <div className="mt-2 aspect-square overflow-hidden rounded-xl border-4 border-ink bg-bubble">
                   {art ? <img src={art.url} alt={art.title} className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-7xl">{s.sym}</div>}
                 </div>
@@ -160,14 +173,16 @@ export default function CosmicCard() {
         <p className="mt-2 font-hand text-3xl text-bubble">{t.sub}</p>
         <p className="mt-8 text-sm uppercase tracking-[.25em] text-paper/70">{t.pick}</p>
         <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6">
-          {signs.map((x, i) => (
-            <button key={x.en} onClick={() => draw(i)} aria-pressed={sign === i} title={x[lang]}
-              className={`grid aspect-square place-items-center rounded-2xl border-4 text-3xl transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:-translate-y-1 hover:rotate-6 ${sign === i ? "border-sun bg-sun text-ink" : "border-paper/40 bg-white/5 text-paper hover:border-sun"} ${x.en === "Leo" && sign !== i ? "ring-2 ring-tangerine ring-offset-2 ring-offset-ink" : ""}`}>
+          {ORDER.map((i, pos) => { const x = signs[i]; return (
+            <button key={x.en} onClick={() => draw(i)} aria-pressed={sign === i} title={`${x[lang]} · ${DATES[i][lang]}`}
+              className={`relative grid aspect-square place-items-center rounded-2xl border-4 text-3xl transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:-translate-y-1 hover:rotate-6 ${sign === i ? "border-sun bg-sun text-ink" : "border-paper/40 bg-white/5 text-paper hover:border-sun"} ${x.en === "Leo" && sign !== i ? "ring-2 ring-tangerine ring-offset-2 ring-offset-ink" : ""}`}>
+              <span className="absolute left-1.5 top-0.5 font-display text-[10px] opacity-60">{ROMAN[pos]}</span>
               {x.sym}
             </button>
-          ))}
+          ); })}
         </div>
-        <p className="mt-6 flex items-center justify-center gap-2 text-paper/80 md:justify-start">
+        <p className="mt-4 min-h-7 font-hand text-2xl text-sun">{sign !== null ? `${signs[sign].sym} ${signs[sign][lang]} · ${DATES[sign][lang]}` : ""}</p>
+        <p className="mt-4 flex items-center justify-center gap-2 text-paper/80 md:justify-start">
           <span className="text-2xl">{moon.icon}</span> {t.moon}: <strong>{moon.name}</strong>
         </p>
         {sign !== null && !loading && (

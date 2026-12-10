@@ -4,7 +4,6 @@ import Logo from "../components/Logo.astro";
 import Stickers from "../components/Stickers";
 import TarotCard from "../components/TarotCard";
 import ProjectCarousel from "../components/ProjectCarousel";
-import Horoscope from "../components/Horoscope";
 import CosmicCard from "../components/CosmicCard";
 import Contact from "../components/Contact";
 import { AboutTeaser, ProjectsTeaser } from "../components/PageParts";
@@ -55,13 +54,7 @@ const universes = [
     <ProjectCarousel client:visible />
   </section>
 
-  <!-- HORÓSCOPO (API externa) -->
-  <section id="horoscopo" class="bg-sky text-ink px-6 py-24 text-center">
-    <h2 class="font-display text-5xl mb-8" data-i18n="stars.title">¿De qué signo sos?</h2>
-    <Horoscope client:visible />
-  </section>
-
-  <!-- CARTA CÓSMICA (2 APIs externas: arte + paleta de colores) -->
+  <!-- CARTA CÓSMICA (APIs externas: Art Institute of Chicago + The Color API) -->
   <section id="carta-cosmica" class="bg-ink text-paper px-6 py-24">
     <CosmicCard client:visible />
   </section>
