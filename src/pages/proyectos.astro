@@ -13,12 +13,29 @@ import MarteShowcase from "../components/MarteShowcase";
   <PageHeader client:load
     es={{ title: "Proyectos", sub: "Un poco de todo lo que hago" }}
     en={{ title: "Projects", sub: "A bit of everything I do" }} />
-  <SushiShowcase client:load />
-  <FolletoShowcase client:visible />
-  <WebMockupShowcase client:visible />
-  <UnderRockShowcase client:visible />
-  <AmorModernoShowcase client:visible />
-  <GraficaShowcase client:visible />
-  <MarteShowcase client:visible />
+
+  <!-- Los proyectos cambian de orden en cada visita (el título y "Más proyectos" quedan fijos) -->
+  <div id="proyectos-mezcla" class="flex flex-col">
+    <div class="proyecto"><SushiShowcase client:load /></div>
+    <div class="proyecto"><FolletoShowcase client:visible /></div>
+    <div class="proyecto"><WebMockupShowcase client:visible /></div>
+    <div class="proyecto"><UnderRockShowcase client:visible /></div>
+    <div class="proyecto"><AmorModernoShowcase client:visible /></div>
+    <div class="proyecto"><GraficaShowcase client:visible /></div>
+    <div class="proyecto"><MarteShowcase client:visible /></div>
+  </div>
+  <script is:inline>
+    // Se reordena con CSS (order), sin mover nada en la página, así no se rompen los componentes.
+    (() => {
+      const items = [...document.querySelectorAll("#proyectos-mezcla > .proyecto")];
+      const orden = items.map((_, i) => i);
+      for (let i = orden.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [orden[i], orden[j]] = [orden[j], orden[i]];
+      }
+      items.forEach((el, i) => (el.style.order = String(orden[i])));
+    })();
+  </script>
+
   <MoreProjects client:visible />
 </Layout>

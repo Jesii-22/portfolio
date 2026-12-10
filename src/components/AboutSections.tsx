@@ -51,22 +51,24 @@ export function Journey() {
   );
 }
 
-// [sigla, nombre, color de la sigla, fondo]
-type App = [string, string, string, string];
+// [nombre, archivo del logo en /logos/apps/ (o sigla si todavía no hay logo)]
+type App = [string, string];
 const groups: { es: string; en: string; d: { es: string; en: string }; apps: App[] }[] = [
   { es: "Diseño y multimedia", en: "Design & multimedia",
     d: { es: "Piezas gráficas, edición de video, interfaces y prototipos. También fotografía y realización audiovisual.", en: "Graphic pieces, video editing, interfaces and prototypes. Also photography and audiovisual production." },
-    apps: [["Ps", "Photoshop", "#31A8FF", "#001E36"], ["Ai", "Illustrator", "#FF9A00", "#330000"], ["Pr", "Premiere", "#9999FF", "#00005B"], ["Ae", "After Effects", "#D291FF", "#00005B"], ["Fg", "Figma", "#fff", "#F24E1E"], ["Xd", "Adobe XD", "#FF61F6", "#470137"], ["Cv", "Canva", "#fff", "#00C4CC"]] },
+    apps: [["Photoshop", "photoshop"], ["Illustrator", "illustrator"], ["Premiere", "premiere"], ["After Effects", "after-effects"], ["Figma", "figma"], ["Adobe XD", "xd"], ["Adobe Express", "adobe-express"], ["Canva", "canva"]] },
   { es: "Desarrollo y web", en: "Development & web",
     d: { es: "Maquetación responsive y sitios con HTML, CSS, JavaScript, React y Next.js, además de WordPress.", en: "Responsive layouts and sites with HTML, CSS, JavaScript, React and Next.js, plus WordPress." },
-    apps: [["H5", "HTML5", "#fff", "#E34F26"], ["C3", "CSS3", "#fff", "#1572B6"], ["JS", "JavaScript", "#000", "#F7DF1E"], ["Re", "React", "#61DAFB", "#20232A"], ["Nx", "Next.js", "#fff", "#000"], ["Wp", "WordPress", "#fff", "#21759B"]] },
+    apps: [["HTML5", "html"], ["CSS3", "css"], ["JavaScript", "javascript"], ["React", "react"], ["Next.js", "nextjs"], ["WordPress", "wordpress"]] },
   { es: "IA y estrategia digital", en: "AI & digital strategy",
     d: { es: "IA generativa dentro del proceso creativo, video con IA y pauta publicitaria en Meta Ads.", en: "Generative AI in the creative process, AI video and Meta Ads campaigns." },
-    apps: [["Ge", "Gemini", "#fff", "linear-gradient(135deg,#4285F4,#9B72CB,#D96570)"], ["Ch", "ChatGPT", "#fff", "#10A37F"], ["Mj", "Midjourney", "#000", "#fff"], ["Cc", "CapCut", "#fff", "#000"], ["Me", "Meta Ads", "#fff", "#0866FF"]] },
+    apps: [["Gemini", "gemini"], ["ChatGPT", "chatgpt"], ["Claude", "claude"], ["CapCut", "capcut"], ["Meta Ads", "meta"]] },
   { es: "Gestión y productividad", en: "Management & productivity",
     d: { es: "Agenda, documentación y organización de proyectos, con metodologías ágiles (Scrum/Kanban).", en: "Agenda, documentation and project organization, with agile methods (Scrum/Kanban)." },
-    apps: [["W", "Word", "#fff", "#2B579A"], ["X", "Excel", "#fff", "#217346"], ["P", "PowerPoint", "#fff", "#D24726"], ["G", "Google Workspace", "#fff", "#4285F4"], ["Tr", "Trello", "#fff", "#0052CC"], ["No", "Notion", "#000", "#fff"]] },
+    apps: [["Word", "word"], ["Excel", "excel"], ["PowerPoint", "powerpoint"], ["Google Workspace", "google-workspace"], ["Trello", "trello"], ["Notion", "notion"]] },
 ];
+// Siglas cortas (con mayúscula) = todavía sin logo: se muestra la sigla
+const hasLogo = (f: string) => f === f.toLowerCase();
 
 export function Skills() {
   const { lang } = useLang();
@@ -80,9 +82,11 @@ export function Skills() {
             <h3 className="font-display text-3xl">{g[lang]}</h3>
             <p className="mt-2 mb-6 opacity-90">{g.d[lang]}</p>
             <ul className="flex flex-wrap gap-x-4 gap-y-5">
-              {g.apps.map(([abbr, name, fg, bg]) => (
+              {g.apps.map(([name, file]) => (
                 <li key={name} className="flex w-20 flex-col items-center gap-2 text-center">
-                  <span className="grid h-16 w-16 place-items-center rounded-2xl border-4 border-paper font-display text-2xl transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:-rotate-6 hover:scale-110" style={{ background: bg, color: fg }}>{abbr}</span>
+                  <span className="grid h-16 w-16 place-items-center overflow-hidden rounded-2xl border-4 border-paper bg-white p-1 font-display text-2xl text-ink transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:-rotate-6 hover:scale-110">
+                    {hasLogo(file) ? <img src={`/logos/apps/${file}.png`} alt="" loading="lazy" className="h-full w-full object-contain" /> : file}
+                  </span>
                   <span className="text-xs leading-tight">{name}</span>
                 </li>
               ))}

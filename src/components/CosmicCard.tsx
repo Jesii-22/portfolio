@@ -1,0 +1,181 @@
+import { useEffect, useRef, useState } from "react";
+import { useLang } from "../useLang";
+import { signs } from "../horoscope";
+
+// "Tu carta cósmica": elegís tu signo y se da vuelta una carta con
+// una obra de arte relacionada a tu signo (API del Art Institute of Chicago),
+// la luna de hoy (calculada), tu frase y una paleta de colores (The Color API).
+
+type Art = { url: string; title: string; artist: string };
+const rand = (n: number) => Math.floor(Math.random() * n);
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+
+// Mismo orden que signs (Aries → Piscis): palabra para buscar arte, elemento y color base
+const extra: { q: string; el: 0 | 1 | 2 | 3; hex: string }[] = [
+  { q: "ram", el: 0, hex: "e63946" }, { q: "bull", el: 1, hex: "6a994e" }, { q: "twins", el: 2, hex: "ffd166" },
+  { q: "crab", el: 3, hex: "7ec4cf" }, { q: "lion", el: 0, hex: "ff8c1a" }, { q: "harvest", el: 1, hex: "a7c957" },
+  { q: "scales", el: 2, hex: "ff9cc8" }, { q: "scorpion", el: 3, hex: "8a1c3a" }, { q: "archer", el: 0, hex: "9b5de5" },
+  { q: "goat", el: 1, hex: "a0673a" }, { q: "water", el: 2, hex: "4cc9f0" }, { q: "fish", el: 3, hex: "5e60ce" },
+];
+const elements = {
+  es: ["🔥 Fuego", "🌱 Tierra", "🌬️ Aire", "💧 Agua"],
+  en: ["🔥 Fire", "🌱 Earth", "🌬️ Air", "💧 Water"],
+};
+
+const txt = {
+  es: { title: "Tu carta cósmica", sub: "Elegí tu signo y descubrí tu carta de hoy", pick: "Elegí tu signo", again: "✦ Otra carta", moon: "Luna de hoy", palette: "Tu paleta · tocá un color para copiarlo", copied: "¡Copiado!", loading: "Barajando las estrellas…", back: "Tocá un signo ✦" },
+  en: { title: "Your cosmic card", sub: "Pick your sign and discover today's card", pick: "Pick your sign", again: "✦ Another card", moon: "Today's moon", palette: "Your palette · tap a color to copy it", copied: "Copied!", loading: "Shuffling the stars…", back: "Pick a sign ✦" },
+};
+
+// Fase lunar calculada (no necesita internet): ciclo de 29,53 días desde una luna nueva conocida
+function moonToday(lang: "es" | "en") {
+  const syn = 29.530588853;
+  const ref = Date.UTC(2000, 0, 6, 18, 14);
+  const age = (((Date.now() - ref) / 86400000) % syn + syn) % syn;
+  const i = Math.round((age / syn) * 8) % 8;
+  const names = {
+    es: ["Luna nueva", "Luna creciente", "Cuarto creciente", "Gibosa creciente", "Luna llena", "Gibosa menguante", "Cuarto menguante", "Luna menguante"],
+    en: ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"],
+  };
+  return { icon: ["🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘"][i], name: names[lang][i] };
+}
+
+// API externa 1: obra de arte relacionada con el signo
+async function fetchArt(q: string): Promise<Art | null> {
+  try {
+    const url = `https://api.artic.edu/api/v1/artworks/search?q=${encodeURIComponent(q)}&limit=30&fields=title,artist_title,image_id&query[term][is_public_domain]=true`;
+    const json = await (await fetch(url)).json();
+    const list = json.data.filter((a: any) => a.image_id);
+    if (!list.length) return null;
+    const a = list[rand(list.length)];
+    return { url: `${json.config.iiif_url}/${a.image_id}/full/400,/0/default.jpg`, title: a.title, artist: a.artist_title ?? "" };
+  } catch {
+    return null;
+  }
+}
+
+// API externa 2: paleta de colores a partir del color del signo (si falla, se arma una acá)
+const MODES = ["analogic", "triad", "analogic-complement", "quad"];
+async function fetchPalette(hex: string): Promise<string[]> {
+  try {
+    const mode = MODES[rand(MODES.length)];
+    const json = await (await fetch(`https://www.thecolorapi.com/scheme?hex=${hex}&mode=${mode}&count=5&format=json`)).json();
+    const colors = json.colors.map((c: any) => c.hex.value as string);
+    if (colors.length === 5) return colors;
+  } catch {}
+  const n = parseInt(hex, 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  const mix = (k: number) => "#" + [r, g, b].map((v) => Math.round(v + (k > 0 ? (255 - v) * k : v * k)).toString(16).padStart(2, "0")).join("");
+  return [mix(-0.45), mix(-0.2), `#${hex}`, mix(0.35), mix(0.7)];
+}
+
+export default function CosmicCard() {
+  const { lang } = useLang();
+  const t = txt[lang];
+  const [sign, setSign] = useState<number | null>(null);
+  const [flipped, setFlipped] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [art, setArt] = useState<Art | null>(null);
+  const [phrase, setPhrase] = useState(0);
+  const [palette, setPalette] = useState<string[]>([]);
+  const [copied, setCopied] = useState<string | null>(null);
+  const run = useRef(0);
+  const moon = moonToday(lang);
+
+  const draw = async (s: number) => {
+    const id = ++run.current;
+    setSign(s);
+    setFlipped(false);
+    setLoading(true);
+    // Espera mínima para que se vea la carta darse vuelta
+    const [a, p] = await Promise.all([fetchArt(extra[s].q), fetchPalette(extra[s].hex), new Promise((r) => setTimeout(r, 650))]);
+    if (id !== run.current) return;
+    setArt(a);
+    setPalette(p);
+    setPhrase(rand(signs[s].phrases.es.length));
+    setLoading(false);
+    setFlipped(true);
+  };
+
+  const copy = async (hex: string) => {
+    try { await navigator.clipboard.writeText(hex); } catch {}
+    setCopied(hex);
+    setTimeout(() => setCopied((c) => (c === hex ? null : c)), 1200);
+  };
+
+  useEffect(() => () => { run.current++; }, []);
+
+  const face = "absolute inset-0 rounded-3xl border-4 border-paper [backface-visibility:hidden]";
+  const s = sign !== null ? signs[sign] : null;
+
+  return (
+    <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[auto_1fr]">
+      {/* La carta */}
+      <div className="mx-auto h-[32rem] w-72 [perspective:1200px]">
+        <div className="relative h-full w-full transition-transform duration-700 ease-[cubic-bezier(.3,1.3,.5,1)] [transform-style:preserve-3d]" style={{ transform: flipped ? "rotateY(180deg)" : "none" }}>
+          {/* Dorso */}
+          <div className={`${face} grid place-items-center overflow-hidden bg-[radial-gradient(circle_at_50%_40%,#3a2266,#1d1030_70%)] shadow-[8px_8px_0_var(--color-sun)]`}>
+            <div className="absolute inset-3 rounded-2xl border-2 border-sun/60" />
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,#fff_1px,transparent_1.5px)] bg-size-[22px_22px] opacity-25" />
+            <div className="relative text-center">
+              <p className={`text-7xl text-sun ${loading ? "animate-spin" : ""}`} style={{ animationDuration: "2.5s" }}>✦</p>
+              <p className="mt-4 font-hand text-2xl text-paper">{loading ? t.loading : t.back}</p>
+            </div>
+          </div>
+
+          {/* Frente */}
+          <div className={`${face} flex flex-col bg-paper p-4 text-ink shadow-[8px_8px_0_var(--color-sun)]`} style={{ transform: "rotateY(180deg)" }}>
+            {s && sign !== null && (
+              <>
+                <div className="flex items-center justify-between font-display text-lg">
+                  <span>{ROMAN[sign]}</span>
+                  <span>{s.sym} {s[lang]}</span>
+                </div>
+                <div className="mt-2 aspect-square overflow-hidden rounded-xl border-4 border-ink bg-bubble">
+                  {art ? <img src={art.url} alt={art.title} className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-7xl">{s.sym}</div>}
+                </div>
+                {art && <p className="mt-1 truncate text-[11px] opacity-70" title={`${art.title}${art.artist ? ` · ${art.artist}` : ""}`}>{art.title}{art.artist && ` · ${art.artist}`}</p>}
+                <p className="mt-2 font-hand text-2xl leading-tight">{s.phrases[lang][phrase]}</p>
+                <div className="mt-auto">
+                  <p className="flex justify-between text-xs font-semibold">
+                    <span>{elements[lang][extra[sign].el]}</span>
+                    <span>{moon.icon} {moon.name}</span>
+                  </p>
+                  <p className="mt-2 text-[11px] opacity-70">{copied ? `${t.copied} ${copied}` : t.palette}</p>
+                  <div className="mt-1 flex h-9 overflow-hidden rounded-lg border-2 border-ink">
+                    {palette.map((c) => (
+                      <button key={c} onClick={() => copy(c)} aria-label={c} title={c} className="flex-1 transition-[flex] duration-300 hover:flex-[1.8]" style={{ background: c }} />
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Elección de signo */}
+      <div className="text-center md:text-left">
+        <h2 className="font-display text-5xl text-sun md:text-6xl">{t.title}</h2>
+        <p className="mt-2 font-hand text-3xl text-bubble">{t.sub}</p>
+        <p className="mt-8 text-sm uppercase tracking-[.25em] text-paper/70">{t.pick}</p>
+        <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6">
+          {signs.map((x, i) => (
+            <button key={x.en} onClick={() => draw(i)} aria-pressed={sign === i} title={x[lang]}
+              className={`grid aspect-square place-items-center rounded-2xl border-4 text-3xl transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:-translate-y-1 hover:rotate-6 ${sign === i ? "border-sun bg-sun text-ink" : "border-paper/40 bg-white/5 text-paper hover:border-sun"} ${x.en === "Leo" && sign !== i ? "ring-2 ring-tangerine ring-offset-2 ring-offset-ink" : ""}`}>
+              {x.sym}
+            </button>
+          ))}
+        </div>
+        <p className="mt-6 flex items-center justify-center gap-2 text-paper/80 md:justify-start">
+          <span className="text-2xl">{moon.icon}</span> {t.moon}: <strong>{moon.name}</strong>
+        </p>
+        {sign !== null && !loading && (
+          <button onClick={() => draw(sign)} className="mt-6 rounded-full border-4 border-sun bg-sun px-6 py-2 font-display text-lg text-ink shadow-[4px_4px_0_var(--color-bubble)] transition hover:-translate-y-1 hover:rotate-1">
+            {t.again}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
