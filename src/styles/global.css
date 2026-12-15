@@ -17,7 +17,7 @@
   --font-body: "DM Sans", system-ui, sans-serif;
 }
 
-:root { --intro: 2s; } /* cuánto dura la pantalla de carga antes de que arranque el collage */
+:root { --intro: .7s; } /* cuánto dura la pantalla de carga antes de que aparezca la página */
 
 /* Ya se vio la pantalla de carga en esta sesión: se saltea */
 html.seen .loader { display: none; }
@@ -26,17 +26,16 @@ html.seen { --intro: 0s; }
 html { scroll-behavior: smooth; }
 body { font-family: var(--font-body); background: var(--color-ink); color: var(--color-paper); }
 
-/* Pantalla de carga: el logo aparece con rebote, se llena la barra y el telón sube */
+/* Pantalla de carga: el logo aparece con rebote, se agranda y "explota" abriendo la página (menos de 1 s) */
 @keyframes loader-logo {
   0%   { transform: scale(.3) rotate(-10deg); opacity: 0; }
-  60%  { transform: scale(1.08) rotate(3deg); opacity: 1; }
-  100% { transform: none; opacity: 1; }
+  40%  { transform: scale(1.08) rotate(2deg); opacity: 1; }
+  62%  { transform: scale(1) rotate(0); opacity: 1; }
+  100% { transform: scale(7); opacity: 0; }
 }
-@keyframes loader-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes loader-out { to { transform: translateY(-100%); visibility: hidden; } }
-.loader { animation: loader-out .7s cubic-bezier(.7, 0, .2, 1) var(--intro) forwards; }
-.loader-logo { animation: loader-logo .9s cubic-bezier(.2, 1.4, .4, 1) .2s both; }
-.loader-bar { transform-origin: left; animation: loader-bar 1.5s ease-in-out .3s both; }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+.loader { animation: loader-out .3s ease-out var(--intro) forwards; }
+.loader-logo { animation: loader-logo .95s cubic-bezier(.5, 0, .3, 1) .05s both; }
 
 /* Intro del collage: los stickers caen y se pegan, después aparecen el logo y las frases */
 @keyframes drop {

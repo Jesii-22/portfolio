@@ -3,8 +3,6 @@ import { useLang } from "../useLang";
 
 const base = "/trabajos/grafica/";
 type Cat = "carteles" | "corporeos" | "vidrieras" | "vinilos" | "lonas" | "vehiculos";
-// Cada categoría tiene su ícono ilustrado en /public/iconos/grafica/
-const icon = (c: Cat) => `/iconos/grafica/${c}.png`;
 const cats: Record<Cat, { es: string; en: string; emoji: string }> = {
   carteles: { es: "Carteles", en: "Signs", emoji: "🪧" },
   corporeos: { es: "Corpóreos", en: "3D letters", emoji: "🔠" },
@@ -106,11 +104,11 @@ export default function GraficaShowcase() {
       {used.length > 1 && (
         <div className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-3">
           {(["all", ...used] as const).map((c) => (
-            <button key={c} onClick={() => setFilter(c)} aria-pressed={filter === c} className={`group/f badge badge-lg h-auto gap-2 border-4 border-ink px-4 py-1.5 font-display text-base transition hover:-translate-y-0.5 ${filter === c ? "bg-ink text-sun" : "bg-paper text-ink"}`}>
+            <button key={c} onClick={() => setFilter(c)} aria-pressed={filter === c} className={`badge badge-lg h-auto gap-1.5 border-4 border-ink px-4 py-2 font-display text-base transition hover:-translate-y-0.5 ${filter === c ? "bg-ink text-sun" : "bg-paper text-ink"}`}>
               {c === "all" ? t.all : (
                 <>
-                  <img src={icon(c)} alt="" className="h-8 w-8 object-contain transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] group-hover/f:-rotate-12 group-hover/f:scale-125" />
                   {cats[c][lang]}
+                  <span className="text-xs opacity-60">{works.filter((w) => w.cats.includes(c)).length}</span>
                 </>
               )}
             </button>
@@ -131,11 +129,11 @@ export default function GraficaShowcase() {
             <img src={mediaOf(w)[0].thumb} alt={w.name} loading="lazy" draggable={false} className="block h-auto w-full" />
             {!w.n && w.v ? <span aria-hidden="true" className="absolute inset-0 grid place-items-center"><span className="grid h-14 w-14 place-items-center rounded-full border-4 border-ink bg-sun text-2xl shadow-[3px_3px_0_var(--color-ink)]">▶</span></span> : null}
             <span className="absolute left-2 top-2 flex gap-1">
-              {w.cats.map((c) => <span key={c} className="badge h-8 w-8 border-2 border-ink bg-paper p-0.5" title={cats[c][lang]}><img src={icon(c)} alt={cats[c][lang]} className="h-full w-full object-contain" /></span>)}
+              {w.cats.map((c) => <span key={c} className="badge border-2 border-ink bg-paper px-2 text-xs font-semibold">{cats[c][lang]}</span>)}
             </span>
             <span className="absolute right-2 top-2 flex gap-1">
-              {w.n > 0 && <span className="badge h-8 gap-1 border-2 border-ink bg-sun px-1.5 font-display text-xs"><img src="/iconos/fotos.png" alt="" className="h-6 w-6 object-contain" />{w.n}</span>}
-              {(w.v ?? 0) > 0 && <span className="badge h-8 gap-1 border-2 border-ink bg-bubble px-1.5 font-display text-xs"><img src="/iconos/videos.png" alt="" className="h-6 w-6 object-contain" />{w.v}</span>}
+              {w.n > 0 && <span className="badge h-8 gap-1 border-2 border-ink bg-sun px-1.5 font-display text-xs">📷 {w.n}</span>}
+              {(w.v ?? 0) > 0 && <span className="badge h-8 gap-1 border-2 border-ink bg-bubble px-1.5 font-display text-xs">🎬 {w.v}</span>}
             </span>
             <span className="absolute inset-x-0 bottom-0 bg-ink/85 px-3 py-2 text-left font-display text-sm leading-tight text-paper md:text-base">{w.name}</span>
           </button>
@@ -147,7 +145,7 @@ export default function GraficaShowcase() {
           <div className="modal-box max-w-5xl border-4 border-ink bg-paper p-4 text-center text-ink" onClick={(e) => e.stopPropagation()}>
             <h3 className="font-display text-2xl leading-tight">{cur.name}</h3>
             <p className="flex flex-wrap items-center justify-center gap-x-3 text-sm opacity-70">
-              {cur.cats.map((c) => <span key={c} className="inline-flex items-center gap-1"><img src={icon(c)} alt="" className="h-5 w-5 object-contain" />{cats[c][lang]}</span>)}
+              {cur.cats.map((c) => <span key={c}>{cats[c][lang]}</span>)}
               <span>· {open.k + 1}/{media.length} · {count(cur)}</span>
             </p>
             <div className="relative mt-3">

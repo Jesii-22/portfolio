@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "../useLang";
 
 type Link = { icon: string; label: string; href: string };
@@ -24,7 +25,43 @@ const cards: { name: string; logo: string; bg: string; shadow?: boolean; es: str
     ] },
 ];
 
-// Contacto dividido por sectores, cada uno con su logo
+// Una fila de contacto que aparece con un fundido suave cuando llega a la pantalla
+function Row({ c, i, lang }: { c: (typeof cards)[number]; i: number; lang: "es" | "en" }) {
+  const ref = useRef<HTMLElement>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current!;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setSeen(true);
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <article ref={ref} style={{ transitionDelay: `${i * 120}ms` }}
+      className={`card card-side flex-col items-start gap-6 rounded-none border-t border-ink/15 bg-transparent py-10 transition duration-700 ease-out sm:flex-row sm:items-center ${seen ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}>
+      <div className="flex h-24 w-48 shrink-0 items-center justify-center sm:w-56">
+        <img src={c.logo} alt={c.name} className="h-auto max-h-24 w-auto max-w-full object-contain" style={c.shadow ? { filter: "drop-shadow(2px 2px 0 #1d1030)" } : undefined} />
+      </div>
+      <div className="card-body gap-3 p-0">
+        <p className="flex items-center gap-2 font-hand text-2xl">
+          <span className="h-2.5 w-2.5 rounded-full" style={{ background: c.bg === "#f3e6cf" ? "#3b38c9" : c.bg }} />{c[lang]}
+        </p>
+        <ul className="flex flex-wrap gap-x-7 gap-y-2 text-[15px]">
+          {c.links.map((l) => (
+            <li key={l.href + l.label}>
+              <a href={l.href} target={l.href.startsWith("mailto") ? undefined : "_blank"} rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 break-all underline-offset-4 opacity-85 transition hover:opacity-100 hover:underline">
+                <img src={l.icon} alt="" aria-hidden="true" className="h-[18px] w-[18px] shrink-0 object-contain" />{l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+}
+
+// Contacto por sectores, en lista limpia: cada fila aparece de a una al bajar
 export default function Contact() {
   const { lang } = useLang();
   const t = {
@@ -32,32 +69,14 @@ export default function Contact() {
     en: { title: "Contact", open: "Open to new opportunities", phrase: "Got an idea? Let's give it shape." },
   }[lang];
   return (
-    <section id="contacto" className="bg-ink text-paper px-6 pt-24 pb-32">
-      <div className="text-center">
-        <h2 className="font-display text-6xl text-sun">{t.title}</h2>
-        <div className="mt-4"><span className="badge badge-lg -rotate-2 border-4 border-paper bg-bubble px-5 py-4 font-display text-lg uppercase tracking-wide text-ink">✦ {t.open}</span></div>
-        <p className="font-hand text-4xl mt-6">{t.phrase}</p>
+    <section id="contacto" className="bg-paper px-6 pb-28 pt-24 text-ink">
+      <div className="mx-auto max-w-4xl text-center">
+        <span className="badge border border-ink/30 bg-transparent px-3 py-3 text-xs uppercase tracking-[.2em]">✦ {t.open}</span>
+        <h2 className="mt-5 font-display text-6xl md:text-7xl">{t.title}</h2>
+        <p className="mt-3 font-hand text-3xl opacity-80">{t.phrase}</p>
       </div>
-      <div className="mx-auto mt-14 grid max-w-6xl gap-8 md:grid-cols-3">
-        {cards.map((c, i) => (
-          <article key={c.name} className="card rounded-3xl border-4 border-paper text-ink shadow-[8px_8px_0_var(--color-sun)] rotate-(--r) transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:rotate-0 hover:-translate-y-2" style={{ background: c.bg, ["--r" as string]: `${i === 1 ? 1 : i === 0 ? -1.5 : 1.5}deg` }}>
-            <div className="card-body p-6">
-            <div className="grid h-36 place-items-center">
-              <img src={c.logo} alt={c.name} className="max-h-full max-w-[80%] object-contain" style={c.shadow ? { filter: "drop-shadow(3px 3px 0 #1d1030)" } : undefined} />
-            </div>
-            <p className="mt-4 mb-4 text-center font-hand text-3xl">{c[lang]}</p>
-            <ul className="mt-auto space-y-2">
-              {c.links.map((l) => (
-                <li key={l.href + l.label}>
-                  <a href={l.href} target={l.href.startsWith("mailto") ? undefined : "_blank"} rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border-4 border-ink bg-paper px-4 py-1 text-sm font-semibold break-all transition hover:-translate-y-0.5 hover:bg-white">
-                    <img src={l.icon} alt="" aria-hidden="true" className="h-6 w-6 shrink-0 object-contain" />{l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            </div>
-          </article>
-        ))}
+      <div className="mx-auto mt-14 max-w-4xl border-b border-ink/15">
+        {cards.map((c, i) => <Row key={c.name} c={c} i={i} lang={lang} />)}
       </div>
     </section>
   );

@@ -248,7 +248,7 @@ function Lamp3D({ hint, loading }: { hint: string; loading: string }) {
     }
     customElements.whenDefined("model-viewer").then(() => setReady(true));
   }, []);
-  const html = `<model-viewer src="${base}lampara.glb" alt="Lámpara hongo impresa en 3D" camera-controls disable-pan touch-action="pan-y"
+  const html = `<model-viewer src="${base}lampara.glb" alt="Lámpara Órbita impresa en 3D" camera-controls disable-pan touch-action="pan-y"
     auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" camera-target="0m 0.14m 0m" camera-orbit="25deg 78deg auto"
     min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 100deg auto" shadow-intensity="1" shadow-softness="0.8"
     exposure="1.05" environment-image="neutral" interaction-prompt="none" style="width:100%;height:100%;background:transparent;--poster-color:transparent"></model-viewer>`;
