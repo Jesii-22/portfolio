@@ -13,31 +13,54 @@ const base = [
 ].map(([es, en, img, href, work], i) => ({ es, en, img, href, work, color: colors[i % colors.length] }));
 const loop = [...base, ...base]; // duplicado para el scroll infinito
 
-// Carrusel infinito: deriva solo, se frena al pasar el mouse, se arrastra con inercia. Cada tarjeta lleva a Proyectos.
+// Carrusel infinito: deriva solo y se puede arrastrar.
+// - Con mouse: arrastre propio con inercia, se frena al pasar el mouse.
+// - En el celular: se desliza con el dedo de forma nativa (así no se traba al scrollear la página).
+// - Solo se mueve mientras está en pantalla.
 export default function ProjectCarousel() {
   const { lang } = useLang();
   const el = useRef<HTMLDivElement>(null);
-  const s = useRef({ down: false, x: 0, left: 0, lastX: 0, v: 0, moved: 0, hover: false });
+  const s = useRef({ down: false, x: 0, left: 0, lastX: 0, v: 0, moved: 0, hover: false, touch: false, visible: false });
 
   useEffect(() => {
     const node = el.current!;
+    const st = s.current;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
+    let release = 0;
     const tick = () => {
-      const st = s.current;
+      raf = 0;
+      if (!st.visible) return;
       const half = node.scrollWidth / 2;
-      if (!st.down) {
+      if (!st.down && !st.touch) {
         if (Math.abs(st.v) > 0.2) {
           node.scrollLeft -= st.v;
           st.v *= 0.95;
         } else if (!st.hover && !reduce) node.scrollLeft += 0.8;
+        if (node.scrollLeft >= half) node.scrollLeft -= half;
+        else if (node.scrollLeft < 1) node.scrollLeft += half;
       }
-      if (node.scrollLeft >= half) node.scrollLeft -= half;
-      else if (node.scrollLeft < 1) node.scrollLeft += half;
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const io = new IntersectionObserver(([e]) => {
+      st.visible = e.isIntersecting;
+      if (st.visible && !raf) raf = requestAnimationFrame(tick);
+    });
+    io.observe(node);
+    // El dedo toma el control; al soltar, espera un toque antes de volver a derivar
+    const onTouchStart = () => { st.touch = true; clearTimeout(release); };
+    const onTouchEnd = () => { clearTimeout(release); release = window.setTimeout(() => (st.touch = false), 1500); };
+    node.addEventListener("touchstart", onTouchStart, { passive: true });
+    node.addEventListener("touchend", onTouchEnd, { passive: true });
+    node.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+      clearTimeout(release);
+      node.removeEventListener("touchstart", onTouchStart);
+      node.removeEventListener("touchend", onTouchEnd);
+      node.removeEventListener("touchcancel", onTouchEnd);
+    };
   }, []);
 
   const end = () => { s.current.down = false; };
@@ -46,20 +69,24 @@ export default function ProjectCarousel() {
     <div
       ref={el}
       data-grab
-      className="flex gap-8 overflow-x-hidden px-6 py-10 select-none"
+      className="flex gap-8 overflow-x-auto px-6 py-10 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       style={{ scrollBehavior: "auto" }}
-      onPointerDown={(e) => { Object.assign(s.current, { down: true, x: e.clientX, left: el.current!.scrollLeft, lastX: e.clientX, v: 0, moved: 0 }); }}
+      onPointerDown={(e) => {
+        if (e.pointerType !== "mouse") return;
+        Object.assign(s.current, { down: true, x: e.clientX, left: el.current!.scrollLeft, lastX: e.clientX, v: 0, moved: 0 });
+      }}
       onPointerMove={(e) => {
         const st = s.current;
-        if (!st.down) return;
+        if (!st.down || e.pointerType !== "mouse") return;
         el.current!.scrollLeft = st.left - (e.clientX - st.x);
         st.v = e.clientX - st.lastX;
         st.moved += Math.abs(st.v);
         st.lastX = e.clientX;
       }}
       onPointerUp={end}
-      onPointerLeave={() => { end(); s.current.hover = false; }}
-      onPointerEnter={() => { s.current.hover = true; }}
+      onPointerCancel={end}
+      onPointerLeave={(e) => { end(); if (e.pointerType === "mouse") s.current.hover = false; }}
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") s.current.hover = true; }}
     >
       {loop.map((w, i) => (
         <a
