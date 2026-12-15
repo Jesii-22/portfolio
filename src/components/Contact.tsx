@@ -38,15 +38,15 @@ function Row({ c, i, lang }: { c: (typeof cards)[number]; i: number; lang: "es" 
   }, []);
   return (
     <article ref={ref} style={{ transitionDelay: `${i * 120}ms` }}
-      className={`card card-side flex-col items-start gap-6 rounded-none border-t border-ink/15 bg-transparent py-10 transition duration-700 ease-out sm:flex-row sm:items-center ${seen ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}>
+      className={`card card-side flex-col items-center gap-5 text-center sm:text-left rounded-none border-t border-ink/15 bg-transparent py-10 transition duration-700 ease-out sm:flex-row sm:items-center ${seen ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}>
       <div className="flex h-24 w-48 shrink-0 items-center justify-center sm:w-56">
         <img src={c.logo} alt={c.name} className="h-auto max-h-24 w-auto max-w-full object-contain" style={c.shadow ? { filter: "drop-shadow(2px 2px 0 #1d1030)" } : undefined} />
       </div>
-      <div className="card-body gap-3 p-0">
-        <p className="flex items-center gap-2 font-hand text-2xl">
+      <div className="card-body w-full items-center gap-3 p-0 sm:items-start">
+        <p className="flex items-center justify-center gap-2 font-hand text-2xl sm:justify-start">
           <span className="h-2.5 w-2.5 rounded-full" style={{ background: c.bg === "#f3e6cf" ? "#3b38c9" : c.bg }} />{c[lang]}
         </p>
-        <ul className="flex flex-wrap gap-x-7 gap-y-2 text-[15px]">
+        <ul className="flex flex-col items-center gap-2 text-[15px] sm:flex-row sm:flex-wrap sm:items-start sm:gap-x-7">
           {c.links.map((l) => (
             <li key={l.href + l.label}>
               <a href={l.href} target={l.href.startsWith("mailto") ? undefined : "_blank"} rel="noopener noreferrer"
