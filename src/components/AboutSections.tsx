@@ -154,7 +154,7 @@ export function Availability() {
   }[lang];
   return (
     <section className="bg-sky text-ink px-6 py-24 text-center">
-      <span className="badge badge-lg -rotate-2 border-4 border-ink bg-sun px-5 py-4 font-display text-lg uppercase tracking-wide text-ink shadow-[4px_4px_0_var(--color-ink)]">✦ {t.tag}</span>
+      <span className="badge badge-lg h-auto max-w-full -rotate-2 border-4 border-ink bg-sun px-5 py-2 font-display text-base leading-tight uppercase tracking-wide md:text-lg text-ink shadow-[4px_4px_0_var(--color-ink)]">✦ {t.tag}</span>
       <p className="mx-auto mt-8 max-w-[48ch] text-xl leading-relaxed">{t.p}</p>
       <p className="font-hand text-4xl mt-6">{t.phrase}</p>
       <div className="mt-8 flex flex-wrap justify-center gap-4">

@@ -19,7 +19,7 @@ const txt = {
     p: "Una app que facilita encontrar recitales nocturnos de bandas de rock under en el momento que quieras. Nació de una investigación: 9 de cada 10 personas encuestadas creen que hay poca información sobre estos recitales.",
     role: "Mi rol: UX Designer, en un equipo de 5 personas.",
     proto: "Abrir el prototipo en Figma ↗", design: "Ver los diseños en Figma ↗",
-    hint: "Probá el prototipo: tocá y navegá la app.", fallback: "Si el prototipo no carga, abrilo en Figma.",
+    hint: "Probá el prototipo: tocá y navegá la app.", fallback: "Si el prototipo no carga, abrilo en Figma.", play: "▶ Probar la app", loading: "Cargando el prototipo…",
     deck: "Presentación del proyecto", prev: "Anterior", next: "Siguiente",
   },
   en: {
@@ -27,7 +27,7 @@ const txt = {
     p: "An app that makes it easy to find late-night shows by underground rock bands, whenever you want. It started with research: 9 out of 10 people surveyed think there is little information about these shows.",
     role: "My role: UX Designer, in a team of 5.",
     proto: "Open the prototype in Figma ↗", design: "See the designs in Figma ↗",
-    hint: "Try the prototype: tap and navigate the app.", fallback: "If the prototype doesn't load, open it in Figma.",
+    hint: "Try the prototype: tap and navigate the app.", fallback: "If the prototype doesn't load, open it in Figma.", play: "▶ Try the app", loading: "Loading the prototype…",
     deck: "Project presentation", prev: "Previous", next: "Next",
   },
 };
@@ -37,6 +37,9 @@ export default function UnderRockShowcase() {
   const { lang } = useLang();
   const t = txt[lang];
   const [i, setI] = useState(0);
+  // El prototipo de Figma es pesado: se carga recién cuando alguien toca "Probar la app"
+  const [play, setPlay] = useState(false);
+  const [ready, setReady] = useState(false);
   const go = (d: number) => setI((n) => (n + d + slides.length) % slides.length);
   const link = "rounded-full border-4 border-white px-5 py-2 font-display transition hover:-translate-y-1";
 
@@ -56,7 +59,21 @@ export default function UnderRockShowcase() {
 
         <div className="text-center">
           <div className="mx-auto rounded-[2.4rem] border-[6px] border-[#2a2a2e] bg-[#2a2a2e] shadow-[10px_10px_0_#9b7bd9]" style={{ width: "clamp(240px, 70vw, 300px)", aspectRatio: "9 / 19" }}>
-            <iframe title="UnderRock — prototipo en Figma" src={EMBED} loading="lazy" allowFullScreen className="h-full w-full rounded-[1.9rem] border-0 bg-black" />
+            <div className="relative h-full w-full overflow-hidden rounded-[1.9rem] bg-black">
+              {play && <iframe title="UnderRock — prototipo en Figma" src={EMBED} allowFullScreen onLoad={() => setReady(true)} className="h-full w-full border-0 bg-black" />}
+              {(!play || !ready) && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 bg-[radial-gradient(circle_at_50%_35%,#2a1440,#000_70%)] px-6">
+                  <span className="font-display text-5xl leading-none text-[#e8202a]">UnderRock</span>
+                  {play ? (
+                    <span className="flex flex-col items-center gap-3 text-sm text-white/80">
+                      <span className="h-8 w-8 animate-spin rounded-full border-4 border-white/20 border-t-[#e8202a]" />{t.loading}
+                    </span>
+                  ) : (
+                    <button onClick={() => setPlay(true)} className="rounded-full border-4 border-white bg-[#e8202a] px-6 py-2 font-display text-lg transition hover:scale-105">{t.play}</button>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
           <p className="mt-6 font-hand text-2xl text-[#9b7bd9]">{t.hint}</p>
           <p className="text-sm opacity-70">{t.fallback}</p>

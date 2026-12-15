@@ -169,7 +169,7 @@ export default function RedesShowcase() {
                 <img src={a.logo} alt={a.name} className="h-16 w-16 shrink-0 rounded-full border-4 border-ink bg-white object-contain" />
                 <div>
                   <h3 className="font-display text-3xl leading-tight">{a.name}</h3>
-                  <span className="badge mt-1 border-2 border-ink bg-sun font-semibold">{a.tag[lang]}</span>
+                  <span className="badge mt-1 h-auto border-2 border-ink bg-sun py-1 text-left font-semibold leading-tight">{a.tag[lang]}</span>
                 </div>
               </div>
               <p className="mt-5 text-lg leading-relaxed">{a.desc[lang]}</p>

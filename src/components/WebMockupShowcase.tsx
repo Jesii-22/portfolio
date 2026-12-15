@@ -108,7 +108,7 @@ export default function WebMockupShowcase() {
         </div>
 
         {/* Celular */}
-        <div className="absolute -bottom-10 -right-2 md:-right-12 rounded-4xl border-[5px] border-[#1b1b1f] bg-[#1b1b1f] shadow-[8px_8px_0_rgba(29,16,48,.55)]" style={{ width: "clamp(84px, 22%, 190px)", aspectRatio: "9 / 19.5" }}>
+        <div className="relative mx-auto mt-10 w-[44%] max-w-[190px] rounded-4xl border-[5px] border-[#1b1b1f] bg-[#1b1b1f] shadow-[8px_8px_0_rgba(29,16,48,.55)] md:absolute md:-bottom-10 md:-right-12 md:mt-0 md:w-[22%]" style={{ aspectRatio: "9 / 19.5" }}>
           <div className="absolute left-1/2 top-1 z-10 h-1.5 w-1/3 -translate-x-1/2 rounded-full bg-[#1b1b1f]" aria-hidden="true" />
           <div className="h-full overflow-y-auto rounded-[1.6rem] bg-[#ddd6c0]" style={{ scrollbarWidth: "none" }}>
             <img src={base + "movil.jpg"} alt="" draggable={false} className="block h-auto w-full" />

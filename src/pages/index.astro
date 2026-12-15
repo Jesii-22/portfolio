@@ -33,8 +33,7 @@ const universes = [
   <!-- UNIVERSOS: cartas de tarot -->
   <section id="universos" class="px-6 py-24">
     <h2 class="font-display text-6xl text-center text-sun" data-i18n="uni.title">Mis universos</h2>
-    <p class="font-hand text-3xl text-center text-bubble mt-2 mb-12" data-i18n="uni.hint">Tocá las cartas</p>
-    <div class="mx-auto max-w-6xl flex flex-wrap justify-center gap-8">
+    <div class="mx-auto mt-12 grid max-w-6xl grid-cols-2 justify-items-center gap-4 sm:gap-8 lg:grid-cols-4">
       {universes.map((u) => <TarotCard client:visible {...u} />)}
     </div>
   </section>
