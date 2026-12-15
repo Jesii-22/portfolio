@@ -50,7 +50,7 @@ const picks: Pick[] = [
   { id: "palabreandonos", img: "/trabajos/palabreandonos/home.jpg", es: "Palabreándonos", en: "Palabreándonos", tagEs: "Diseño web", tagEn: "Web design", x: "60%", y: "12%", w: "36%", ratio: "4 / 3", r: -3, pos: "50% 0%", zoom: 1, shape: "rounded-xl", browser: true },
   { id: "underrock", img: "/trabajos/underrock/solucion.jpg", es: "UnderRock", en: "UnderRock", tagEs: "App UX/UI", tagEn: "UX/UI app", x: "8%", y: "54%", w: "28%", ratio: "1 / 1", r: 3, pos: "50% 40%", zoom: 1.3, shape: "rounded-[2rem]" },
   { id: "amor-moderno", img: "/trabajos/amor-moderno/post-3.jpg", es: "Amor moderno", en: "Amor moderno", tagEs: "Podcast", tagEn: "Podcast", x: "42%", y: "52%", w: "28%", ratio: "1 / 1", r: -4, pos: "50% 50%", zoom: 1.05, shape: "rounded-full" },
-  { id: "mas", es: "Más por venir", en: "More to come", tagEs: "Redes y video", tagEn: "Social & video", x: "74%", y: "58%", w: "22%", ratio: "1 / 1", r: 5, shape: "rounded-3xl", mystery: true },
+  { id: "redes", img: "/trabajos/redes/cg/carrusel-1.jpg", es: "CG Asesor Inmobiliario", en: "CG Asesor Inmobiliario", tagEs: "Redes y video", tagEn: "Social & video", x: "74%", y: "58%", w: "22%", ratio: "3 / 4", r: 5, pos: "50% 20%", zoom: 1, shape: "rounded-3xl" },
 ];
 const rnd = (n: number) => (Math.random() * 2 - 1) * n;
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -150,7 +150,7 @@ export function ProjectsTeaser() {
 export function MoreProjects() {
   const { lang } = useLang();
   const cats = [
-    ["📱", "Redes y video", "Social & video"],
+    ["/iconos/redes.png", "Redes y video", "Social & video"],
   ];
   return (
     <section id="mas" className="px-6 py-24">
@@ -159,7 +159,7 @@ export function MoreProjects() {
       <div className="mx-auto max-w-5xl grid grid-cols-2 md:grid-cols-3 gap-6">
         {cats.map(([emoji, es, en], i) => (
           <div key={es} className="rounded-3xl border-4 border-dashed border-paper/50 p-6 h-56 flex flex-col justify-between rotate-(--r)" style={{ ["--r" as string]: `${i % 2 ? 2 : -2}deg` }}>
-            <span className="text-6xl">{emoji}</span>
+            <img src={emoji} alt="" className="h-24 w-24 object-contain" />
             <span className="font-display text-2xl">{lang === "es" ? es : en}</span>
           </div>
         ))}

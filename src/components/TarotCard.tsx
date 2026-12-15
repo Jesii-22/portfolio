@@ -19,7 +19,7 @@ export default function TarotCard({ roman, art, color, es, en }: Props) {
       <div className="relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d]" style={{ transform: flipped ? "rotateY(180deg)" : "none" }}>
         <div className={`${face} items-center justify-between text-ink`} style={{ background: color }}>
           <span className="font-display text-xl">{roman}</span>
-          <span className="text-8xl">{art}</span>
+          {art.startsWith("/") ? <img src={art} alt="" className="h-40 w-40 object-contain drop-shadow-[3px_3px_0_rgba(29,16,48,.25)]" /> : <span className="text-8xl">{art}</span>}
           <span className="font-display text-2xl text-center">{txt.name}</span>
         </div>
         <div className={`${face} bg-paper text-ink justify-center text-left`} style={{ transform: "rotateY(180deg)" }}>

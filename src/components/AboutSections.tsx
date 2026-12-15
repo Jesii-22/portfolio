@@ -99,22 +99,48 @@ export function Skills() {
 }
 
 // Lo que hace fuera de la pantalla (se menciona, no se muestra)
+// Contacto chiquito y delicado (cierre de Sobre mí y de Proyectos)
+const myContact = [
+  { icon: "/logos/whatsapp.png", label: "11 2644-4064", href: "https://wa.me/5491126444064" },
+  { icon: "/logos/instagram.png", label: "@jesii.marz", href: "https://instagram.com/jesii.marz" },
+  { icon: "/logos/gmail.png", label: "jesimarzeniuk@gmail.com", href: "mailto:jesimarzeniuk@gmail.com" },
+];
+function ContactLinks({ say }: { say: string }) {
+  return (
+    <>
+      <p className="font-display text-lg">{say}</p>
+      <div className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm opacity-80">
+        {myContact.map((c) => (
+          <a key={c.href} href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel="noopener"
+            className="inline-flex items-center gap-1.5 underline-offset-4 transition hover:opacity-100 hover:underline">
+            <img src={c.icon} alt="" className="h-4 w-4 object-contain" />{c.label}
+          </a>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export function ContactLine() {
+  const { lang } = useLang();
+  return (
+    <section className="bg-paper px-6 pb-28 pt-14 text-center text-ink">
+      <ContactLinks say={lang === "es" ? "Hablemos" : "Let's talk"} />
+    </section>
+  );
+}
+
 export function Passion() {
   const { lang } = useLang();
   const t = {
-    es: { title: "Fuera de la pantalla", p: "También coso: me hago mis propias prendas, vestidos y carteras, e hice un curso de marroquinería en cuero. No es lo que muestro acá, pero es parte de cómo pienso y creo.", a: "Ver proyectos →", b: "Contacto" },
-    en: { title: "Away from the screen", p: "I also sew: I make my own clothes, dresses and bags, and I took a leather goods course. It's not what I show here, but it's part of how I think and create.", a: "See projects →", b: "Contact" },
+    es: { p: "Fuera de la pantalla también coso: prendas, vestidos, carteras y algo de cuero.", say: "Hablemos" },
+    en: { p: "Away from the screen I also sew: clothes, dresses, bags and a bit of leather.", say: "Let's talk" },
   }[lang];
-  const btn = "inline-block font-display text-lg border-4 border-ink rounded-full px-6 py-2 shadow-[4px_4px_0_var(--color-ink)] transition hover:-translate-y-1 hover:rotate-1";
   return (
-    <section className="bg-bubble text-ink px-6 py-24 text-center">
-      <p className="text-6xl">🧵 👜</p>
-      <h2 className="font-display text-5xl mt-4">{t.title}</h2>
-      <p className="mx-auto mt-4 max-w-[52ch] text-xl leading-relaxed">{t.p}</p>
-      <div className="mt-8 flex flex-wrap justify-center gap-4">
-        <a href="/proyectos" className={`${btn} bg-sun`}>{t.a}</a>
-        <a href="/#contacto" className={`${btn} bg-paper`}>{t.b}</a>
-      </div>
+    <section className="bg-paper px-6 pb-28 pt-14 text-center text-ink">
+      <p className="font-hand text-2xl opacity-80">✂︎ {t.p}</p>
+      <div className="mx-auto my-8 h-px w-24 bg-ink/20" />
+      <ContactLinks say={t.say} />
     </section>
   );
 }

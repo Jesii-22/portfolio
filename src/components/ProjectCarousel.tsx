@@ -2,14 +2,15 @@ import { useEffect, useRef } from "react";
 import { useLang } from "../useLang";
 
 const colors = ["#ff6a13", "#ffc53d", "#ff9cc8", "#7ea6d8", "#7a4a24"];
+// Cada tarjeta muestra una foto real de un trabajo de ese rubro
 const base = [
-  ["Diseño", "Design", "🎨", "/proyectos#sushi"],
-  ["Redes", "Social", "📱", "/proyectos#mas"],
-  ["MARTE 3D", "MARTE 3D", "🧊", "/proyectos#marte"],
-  ["Web & UI", "Web & UI", "💻", "/proyectos#palabreandonos"],
-  ["Cartelería", "Signage", "🪧", "/proyectos#grafica"],
-  ["Multimedial", "Multimedia", "🎬", "/proyectos#mas"],
-].map(([es, en, emoji, href], i) => ({ es, en, emoji, href, color: colors[i % colors.length] }));
+  ["Diseño", "Design", "/trabajos/sushi-vegano/packaging.jpg", "/proyectos#sushi", "Sushi Vegano"],
+  ["Redes", "Social", "/trabajos/redes/cg/carrusel-1.jpg", "/proyectos#redes", "CG Asesor Inmobiliario"],
+  ["MARTE 3D", "MARTE 3D", "/trabajos/marte/lampara-noche-t.jpg", "/proyectos#marte", "Lámpara Órbita"],
+  ["Web & UI", "Web & UI", "/trabajos/palabreandonos/home.jpg", "/proyectos#palabreandonos", "Palabreándonos"],
+  ["Cartelería", "Signage", "/trabajos/grafica/la-taba/1-t.jpg", "/proyectos#grafica", "La Taba"],
+  ["Multimedial", "Multimedia", "/trabajos/amor-moderno/post-3.jpg", "/proyectos#amor-moderno", "Amor moderno"],
+].map(([es, en, img, href, work], i) => ({ es, en, img, href, work, color: colors[i % colors.length] }));
 const loop = [...base, ...base]; // duplicado para el scroll infinito
 
 // Carrusel infinito: deriva solo, se frena al pasar el mouse, se arrastra con inercia. Cada tarjeta lleva a Proyectos.
@@ -66,12 +67,15 @@ export default function ProjectCarousel() {
           href={w.href}
           draggable={false}
           onClick={(e) => { if (s.current.moved > 6) e.preventDefault(); }}
-          className="bob group shrink-0 w-72 h-96 rounded-3xl border-4 border-ink p-5 flex flex-col justify-between text-ink shadow-[8px_8px_0_var(--color-ink)] rotate-(--r) transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:rotate-0 hover:scale-110 hover:-translate-y-4"
+          className="bob group shrink-0 w-72 rounded-3xl border-4 border-ink p-5 flex flex-col gap-4 text-ink shadow-[8px_8px_0_var(--color-ink)] rotate-(--r) transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:rotate-0 hover:scale-110 hover:-translate-y-4"
           style={{ background: w.color, ["--r" as string]: `${i % 2 ? 3 : -3}deg`, ["--d" as string]: `${(i % 5) * -0.6}s` }}
         >
-          <span className="text-8xl transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] group-hover:rotate-20 group-hover:scale-125">{w.emoji}</span>
+          <span className="relative block aspect-4/5 w-full -rotate-2 overflow-hidden rounded-2xl border-4 border-ink bg-paper shadow-[4px_4px_0_var(--color-ink)] transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] group-hover:rotate-0">
+            <img src={w.img} alt={w.work} loading="lazy" draggable={false} className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+            <span className="absolute bottom-2 left-2 rounded-full bg-paper/90 px-2.5 py-0.5 text-xs font-semibold text-ink">{w.work}</span>
+          </span>
           <div>
-            <span className="font-hand text-2xl">{lang === "es" ? "Ver proyectos →" : "View projects →"}</span>
+            <span className="font-hand text-2xl leading-none">{lang === "es" ? "Ver proyectos →" : "View projects →"}</span>
             <h3 className="font-display text-4xl">{w[lang]}</h3>
           </div>
         </a>

@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Logo from "../components/Logo.astro";
-import Stickers from "../components/Stickers";
+import Intro from "../components/Intro";
 import TarotCard from "../components/TarotCard";
 import ProjectCarousel from "../components/ProjectCarousel";
 import CosmicCard from "../components/CosmicCard";
@@ -13,8 +13,8 @@ const universes = [
     es: { name: "Gráfica", desc: "Carteles, lonas corpóreas, diseño y ploteo de vidrieras." },
     en: { name: "Graphic", desc: "Signs, dimensional lettering, design and window vinyl." } },
   { roman: "II", art: "📱", color: "#ff9cc8",
-    es: { name: "Redes", desc: "Contenido y estrategia para una cooperativa, un gym y una inmobiliaria." },
-    en: { name: "Social", desc: "Content and strategy for a housing co-op, a gym and a real estate agency." } },
+    es: { name: "Redes", desc: "Contenido, estrategia y edición de video para marcas que quieren crecer en redes." },
+    en: { name: "Social", desc: "Content, strategy and video editing for brands that want to grow on social media." } },
   { roman: "III", art: "🧊", color: "#ff6a13",
     es: { name: "MARTE 3D", desc: "Decoración, iluminación y piezas personalizadas impresas en 3D." },
     en: { name: "MARTE 3D", desc: "Home decor, lighting and custom 3D-printed pieces." } },
@@ -24,13 +24,8 @@ const universes = [
 ];
 ---
 <Layout>
-  <!-- HERO: logo al centro + frases discretas, sobre el collage de stickers -->
-  <section class="relative min-h-screen overflow-hidden bg-paper text-ink flex flex-col items-center justify-center text-center px-6 pt-24 pb-28">
-    <Stickers client:load />
-    <Logo class="pop z-20 w-[min(80vw,30rem)]" />
-    <h1 class="pop z-20 mt-6 font-hand text-4xl md:text-5xl" style="animation-delay: calc(var(--intro) + 1.8s)">Still becoming</h1>
-    <p class="pop z-20 mt-2 text-xs md:text-sm tracking-[.3em] uppercase text-ink/70" style="animation-delay: calc(var(--intro) + 2.1s)" data-i18n="hero.tag">Creativity has no limits</p>
-  </section>
+  <!-- ENTRADA: logo + nombre gigante que se desliza, y una frase que se enciende palabra por palabra -->
+  <Intro client:load />
 
   <!-- SOBRE MÍ (resumen) -->
   <AboutTeaser client:visible />

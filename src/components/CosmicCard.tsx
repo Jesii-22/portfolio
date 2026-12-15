@@ -12,6 +12,8 @@ const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"
 // Orden cronológico: cada signo va con el número del mes en que termina (Leo termina en agosto → VIII).
 // Los números son posiciones en signs (Aries = 0 … Piscis = 11).
 const ORDER = [9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8];
+// Ilustración de cada signo (en /public/signos/), en el orden de signs
+const IMG = ["aries", "tauro", "geminis", "cancer", "leo", "virgo", "libra", "escorpio", "sagitario", "capricornio", "acuario", "piscis"];
 // Fechas de cada signo, en el orden de signs (Aries → Piscis)
 const DATES: { es: string; en: string }[] = [
   { es: "21 mar – 19 abr", en: "Mar 21 – Apr 19" }, { es: "20 abr – 20 may", en: "Apr 20 – May 20" },
@@ -145,7 +147,7 @@ export default function CosmicCard() {
                 </div>
                 <p className="text-right text-xs font-semibold uppercase tracking-wider opacity-70">{DATES[sign][lang]}</p>
                 <div className="mt-2 aspect-square overflow-hidden rounded-xl border-4 border-ink bg-bubble">
-                  {art ? <img src={art.url} alt={art.title} className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-7xl">{s.sym}</div>}
+                  {art ? <img src={art.url} alt={art.title} className="h-full w-full object-cover" /> : <img src={`/signos/${IMG[sign]}.png`} alt={s[lang]} className="h-full w-full object-cover" />}
                 </div>
                 {art && <p className="mt-1 truncate text-[11px] opacity-70" title={`${art.title}${art.artist ? ` · ${art.artist}` : ""}`}>{art.title}{art.artist && ` · ${art.artist}`}</p>}
                 <p className="mt-2 font-hand text-2xl leading-tight">{s.phrases[lang][phrase]}</p>
@@ -174,10 +176,10 @@ export default function CosmicCard() {
         <p className="mt-8 text-sm uppercase tracking-[.25em] text-paper/70">{t.pick}</p>
         <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6">
           {ORDER.map((i, pos) => { const x = signs[i]; return (
-            <button key={x.en} onClick={() => draw(i)} aria-pressed={sign === i} title={`${x[lang]} · ${DATES[i][lang]}`}
-              className={`relative grid aspect-square place-items-center rounded-2xl border-4 text-3xl transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:-translate-y-1 hover:rotate-6 ${sign === i ? "border-sun bg-sun text-ink" : "border-paper/40 bg-white/5 text-paper hover:border-sun"} ${x.en === "Leo" && sign !== i ? "ring-2 ring-tangerine ring-offset-2 ring-offset-ink" : ""}`}>
-              <span className="absolute left-1.5 top-0.5 font-display text-[10px] opacity-60">{ROMAN[pos]}</span>
-              {x.sym}
+            <button key={x.en} onClick={() => draw(i)} aria-pressed={sign === i} aria-label={x[lang]} title={`${x[lang]} · ${DATES[i][lang]}`}
+              className={`relative aspect-square rounded-full transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:-translate-y-1 hover:rotate-6 hover:scale-110 hover:drop-shadow-[0_0_12px_rgba(255,197,61,.55)] ${sign === i ? "scale-110 ring-4 ring-sun ring-offset-2 ring-offset-ink drop-shadow-[0_0_16px_rgba(255,197,61,.7)]" : ""} ${sign !== null && sign !== i ? "opacity-70 hover:opacity-100" : ""}`}>
+              <img src={`/signos/${IMG[i]}.png`} alt="" loading="lazy" className="h-full w-full rounded-full object-cover" />
+              <span className="absolute -left-1 -top-1 rounded-full border-2 border-sun bg-ink px-1.5 font-display text-[10px] leading-4 text-sun">{ROMAN[pos]}</span>
             </button>
           ); })}
         </div>
