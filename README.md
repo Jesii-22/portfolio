@@ -1,11 +1,140 @@
-# Portfolio Jesica — Still becoming
+# Jesi Marz — Still becoming
 
-Astro + React (islas) + Tailwind v4.
+Portfolio web de **Jesica Marzeniuk**, diseñadora multimedial (Lic. en Tecnología Multimedial, Universidad Maimónides).
+Reúne mi trabajo en gráfica, redes y video, diseño web y UX/UI, identidad de marca e impresión 3D.
 
-    npm install
-    npm run dev      # http://localhost:4321
-    npm run build
+**Sitio publicado:** https://porfoliojmarz.vercel.app
 
-Deploy: subir a GitHub y conectar el repo en Vercel o Netlify (detectan Astro solo).
+---
 
-Placeholders a reemplazar: foto (sección Sobre mí), trabajos (src/components/ProjectCarousel.tsx), stickers (src/components/Stickers.tsx), contacto (src/pages/index.astro).
+## Cómo cumple la consigna
+
+| Requisito | Cómo se resolvió | Dónde está |
+|---|---|---|
+| **AstroJS como base** | Astro 5. Cada página es un archivo `.astro`, y las partes interactivas son componentes de React que Astro carga solo cuando hacen falta ("islas"). | `src/pages/`, `astro.config.mjs` |
+| **Mínimo 3 componentes de una UI Library** | **DaisyUI 5**, con 4 componentes: **modal** (ver fotos en grande), **badge** (etiquetas), **card** (tarjetas, incluida la variante horizontal `card-side`) y **tooltip** (globitos de ayuda). | Ver la tabla de abajo |
+| **Responsive con Tailwind** | Tailwind CSS v4 en todo el sitio, con breakpoints `sm` / `md` / `lg`. En el celular cambian la navegación (menú hamburguesa), las grillas y la disposición de cada sección. | Todos los componentes, `src/styles/global.css` |
+| **Al menos una API externa** | Dos APIs en la **carta cósmica**: la **Art Institute of Chicago API** (busca una obra de arte relacionada con cada signo) y **The Color API** (arma una paleta de colores para el signo). | `src/components/CosmicCard.tsx` |
+| **Libertad de diseño** | Diseño propio, colorido y con animaciones: entrada con scroll, cartas que se dan vuelta, carruseles, visor 3D con botón para prender la luz, orden al azar de proyectos y versión en español e inglés. | Todo el sitio |
+| **Deploy en Vercel o Netlify** | Publicado en **Vercel**. Cada `git push` a este repositorio actualiza el sitio solo. | Link de arriba |
+
+### Componentes de DaisyUI
+
+| Componente | Para qué se usa | Archivos |
+|---|---|---|
+| `modal` | Ver fotos y videos en grande | `GraficaShowcase`, `MarteShowcase`, `SushiShowcase`, `AmorModernoShowcase` |
+| `badge` | Etiquetas de categorías, roles y disponibilidad | `GraficaShowcase`, `MarteShowcase`, `RedesShowcase`, `AboutSections`, `Contact`, `PageParts`, `AmorModernoShowcase` |
+| `card` / `card-side` | Tarjetas de contenido y filas de contacto | `AmorModernoShowcase`, `Contact` |
+| `tooltip` | Nombre y fechas de cada signo al pasar el mouse | `CosmicCard` |
+
+DaisyUI se activa como plugin de Tailwind en `src/styles/global.css` (`@plugin "daisyui"`).
+
+---
+
+## Tecnologías
+
+- **Astro 5:** estructura del sitio y páginas.
+- **React 19:** componentes interactivos.
+- **Tailwind CSS 4:** estilos y diseño responsive.
+- **DaisyUI 5:** librería de componentes de interfaz.
+- **model-viewer** (Google): visor 3D de la lámpara en MARTE. El modelo (`public/trabajos/marte/lampara.glb`) se armó a partir de las fotos de la lámpara real: base gris, pantalla blanca translúcida y textura tejida. El botón "Prender la luz" hace brillar la pantalla y oscurece el fondo.
+- **Fuentes:** Bagel Fat One, Caveat y DM Sans (Google Fonts).
+
+---
+
+## Páginas y secciones
+
+**Inicio** (`src/pages/index.astro`)
+- Entrada animada: logo, nombre gigante que se desliza con el scroll y una frase que se enciende palabra por palabra.
+- Resumen de "Sobre mí".
+- "Mis universos": cartas de tarot que se dan vuelta.
+- Collage de proyectos con botón "Mezclar".
+- Carrusel de trabajos.
+- Carta cósmica (APIs externas).
+- Contacto por sector (personal, MARTE estudio y La Mancha Publicidad).
+
+**Proyectos** (`src/pages/proyectos.astro`)
+- Los proyectos aparecen en un orden distinto en cada visita.
+- **Sushi Vegano:** identidad de marca.
+- **El verdadero precio del estilo:** campaña y folleto.
+- **Palabreándonos:** diseño web, con mockup navegable.
+- **UnderRock:** UX/UI, con prototipo de Figma que se carga al tocarlo.
+- **Amor moderno:** podcast.
+- **Gráfica y cartelería:** 27 trabajos con filtros por categoría.
+- **MARTE estudio:** impresión 3D, con visor 3D interactivo (girar y prender la luz), colección y pedidos personalizados.
+- **Redes y video:** cuentas reales, con reels y carruseles.
+- Cierre con disponibilidad laboral y contacto.
+
+**Sobre mí** (`src/pages/sobre-mi.astro`)
+- Presentación, recorrido, habilidades técnicas con logos, disponibilidad, CV descargable y contacto.
+
+**En todas las páginas** (`src/layouts/Layout.astro`)
+- Pantalla de carga breve (solo la primera visita).
+- Menú hamburguesa con proyectos por rubro.
+- Botón de idioma ES / EN.
+- Cursor de ojo turco (solo con mouse).
+- Vista previa al compartir el link en redes.
+
+---
+
+## Estructura del proyecto
+
+```
+src/
+  pages/        → las 3 páginas (index, proyectos, sobre-mi)
+  layouts/      → Layout.astro: estructura común a todas las páginas
+  components/   → cada sección del sitio es un componente
+  styles/       → global.css: colores, fuentes, animaciones y DaisyUI
+  i18n.ts       → textos en español e inglés
+  useLang.ts    → recuerda el idioma elegido
+  horoscope.ts  → signos y frases de la carta cósmica
+public/
+  trabajos/     → fotos y videos de cada proyecto (una carpeta por proyecto)
+  logos/        → logos de contacto y de herramientas
+  signos/       → ilustraciones de los signos
+  cv-jesica-marz.pdf, logo.png, favicon.png, og.png
+```
+
+---
+
+## Cómo correrlo en tu compu
+
+Necesitás tener instalado [Node.js](https://nodejs.org) (versión 20 o más nueva).
+
+```bash
+npm install        # instala todo (solo la primera vez)
+npm run dev        # abre el sitio en http://localhost:4321 y se actualiza al guardar
+npm run build      # arma la versión final en la carpeta dist/
+npm run preview    # muestra esa versión final para revisarla
+```
+
+Para publicar los cambios en Vercel:
+
+```bash
+git add .
+git commit -m "Descripción del cambio"
+git push
+```
+
+---
+
+## Cómo agregar contenido
+
+- **Un trabajo de gráfica:** creá una carpeta en `public/trabajos/grafica/nombre-del-trabajo/` con las fotos `1.jpg`, `2.jpg`… y sus miniaturas `1-t.jpg`, `2-t.jpg`… (y videos `v1.mp4` con portada `v1-t.jpg`, si hay). Después sumalo a la lista `works` en `src/components/GraficaShowcase.tsx`, indicando cuántas fotos (`n`) y videos (`v`) tiene.
+- **Un producto de MARTE:** sumá la foto en `public/trabajos/marte/` (con su miniatura `-t.jpg`) y agregalo a la lista `products` en `src/components/MarteShowcase.tsx`.
+- **Una cuenta de redes:** agregala a la lista `accounts` en `src/components/RedesShowcase.tsx`.
+- **Textos:** cada componente tiene sus textos arriba de todo, en español (`es`) e inglés (`en`).
+
+> **Ojo con los nombres de archivo:** usá siempre minúsculas y sin espacios. Windows no distingue mayúsculas, pero Vercel sí: `Foto.jpg` y `foto.jpg` son archivos distintos para la web.
+
+---
+
+## Detalles cuidados
+
+- **Accesibilidad:** si el dispositivo tiene activado "reducir movimiento", las animaciones se desactivan. Las imágenes tienen texto alternativo y todo se puede usar con teclado.
+- **Rendimiento:** las imágenes cargan a medida que aparecen en pantalla, los carruseles se pausan fuera de vista y el prototipo de Figma se carga solo al tocarlo.
+- **Idiomas:** todo el sitio está en español e inglés, y recuerda el idioma elegido.
+
+---
+
+Hecho por Jesica Marzeniuk · *Creativity has no limits* ✦

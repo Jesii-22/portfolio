@@ -72,6 +72,8 @@ const about = {
       "Nuestra inspiración nace de la posibilidad de crear sin límites, jugar con lo cotidiano y encontrar nuevas formas de habitar los espacios. Nos interesa el diseño contemporáneo, las formas simples con identidad y los colores que se convierten en protagonistas.",
     ],
     close: "MARTE es un espacio de exploración y creación donde cada objeto tiene una intención: iluminar, organizar, decorar o simplemente despertar algo.",
+    originT: "Cómo nació",
+    origin: "Compramos una impresora 3D con ganas de hacer piezas de iluminación y diseño. Somos un arquitecto y una diseñadora multimedial, y quisimos unir esos dos universos. El nombre también los une: MARzeniuk + duARTE.",
     bio: ["✨ Piezas que transforman espacios", "🧡 Impresión 3D · Iluminación · Diseño", "🚀 Buenos Aires", "📩 Consultas y pedidos por DM ⬇️"],
     follow: "Seguir", posts: "publicaciones", followers: "seguidores", following: "seguidos", highlight: "Clientes", watch: "Ver reel",
   },
@@ -84,6 +86,8 @@ const about = {
       "Our inspiration comes from the chance to create without limits, play with the everyday and find new ways of inhabiting spaces. We're drawn to contemporary design, simple shapes with identity and colors that take center stage.",
     ],
     close: "MARTE is a space for exploration and creation where every object has an intention: to light, organize, decorate or simply spark something.",
+    originT: "How it started",
+    origin: "We bought a 3D printer wanting to make lighting and design pieces. We're an architect and a multimedia designer, and we wanted to bring those two worlds together. The name does it too: MARzeniuk + duARTE.",
     bio: ["✨ Pieces that transform spaces", "🧡 3D printing · Lighting · Design", "🚀 Buenos Aires", "📩 Questions & orders via DM ⬇️"],
     follow: "Follow", posts: "posts", followers: "followers", following: "following", highlight: "Clients", watch: "Watch reel",
   },
@@ -97,6 +101,8 @@ const txt = {
     lampTitle: "Lámpara Órbita",
     lampP: "Una lámpara de mesa en dos piezas: base y pantalla triangular con textura tejida, que deja pasar la luz de forma suave.",
     credit: "Impresión MARTE estudio",
+    lightOn: "Prender la luz",
+    lightOff: "Apagar la luz",
     drag: "Arrastrá para girarla",
     loading: "Cargando modelo 3D…",
     taller: "En el taller",
@@ -125,6 +131,8 @@ const txt = {
     lampTitle: "Órbita lamp",
     lampP: "A two-piece table lamp: a base and a triangular shade with a woven texture that softly diffuses the light.",
     credit: "Printed by MARTE estudio",
+    lightOn: "Turn the light on",
+    lightOff: "Turn the light off",
     drag: "Drag to rotate it",
     loading: "Loading 3D model…",
     taller: "In the workshop",
@@ -233,9 +241,12 @@ function Slides({ items, alt, big = false, className = "aspect-4/5", onOpen }: {
   );
 }
 
-// Visor 3D (model-viewer se carga una sola vez desde CDN)
-function Lamp3D({ hint, loading }: { hint: string; loading: string }) {
+// Visor 3D (model-viewer se carga una sola vez desde CDN). Botón para prender la luz:
+// cambia el brillo propio (emissive) de la pantalla y la lamparita, y oscurece el fondo.
+function Lamp3D({ hint, loading, on: onTxt, off: offTxt }: { hint: string; loading: string; on: string; off: string }) {
   const [ready, setReady] = useState(false);
+  const [lit, setLit] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (customElements.get("model-viewer")) return setReady(true);
     let s = document.querySelector<HTMLScriptElement>("script[data-model-viewer]");
@@ -248,14 +259,40 @@ function Lamp3D({ hint, loading }: { hint: string; loading: string }) {
     }
     customElements.whenDefined("model-viewer").then(() => setReady(true));
   }, []);
+  useEffect(() => {
+    const mv = box.current?.querySelector("model-viewer") as any;
+    if (!mv) return;
+    const apply = () => {
+      for (const m of mv.model?.materials ?? []) {
+        if (m.name === "pantalla") m.setEmissiveFactor(lit ? [1, 0.93, 0.8] : [0, 0, 0]);
+        if (m.name === "lamparita") m.setEmissiveFactor(lit ? [1, 0.92, 0.7] : [0, 0, 0]);
+      }
+      mv.exposure = lit ? 0.75 : 1.05;
+    };
+    if (mv.loaded) apply();
+    mv.addEventListener("load", apply);
+    return () => mv.removeEventListener("load", apply);
+  }, [ready, lit]);
   const html = `<model-viewer src="${base}lampara.glb" alt="Lámpara Órbita impresa en 3D" camera-controls disable-pan touch-action="pan-y"
-    auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" camera-target="0m 0.14m 0m" camera-orbit="25deg 78deg auto"
+    auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" camera-target="0m 0.16m 0m" camera-orbit="25deg 75deg auto"
     min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 100deg auto" shadow-intensity="1" shadow-softness="0.8"
     exposure="1.05" environment-image="neutral" interaction-prompt="none" style="width:100%;height:100%;background:transparent;--poster-color:transparent"></model-viewer>`;
   return (
-    <div className="relative h-105 md:h-130 rounded-4xl border-4 border-[#3b38c9] bg-[radial-gradient(circle_at_50%_38%,#ff9a52_0%,#f26a10_55%,#c94f05_100%)] shadow-[8px_8px_0_#3b38c9] overflow-hidden">
-      {ready ? <div className="h-full w-full" dangerouslySetInnerHTML={{ __html: html }} /> : <p className="grid h-full place-items-center font-hand text-2xl text-white">{loading}</p>}
-      <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-[#3b38c9] px-4 py-1 font-display text-sm text-paper">↻ {hint}</span>
+    <div className="relative h-105 md:h-130 rounded-4xl border-4 border-[#3b38c9] shadow-[8px_8px_0_#3b38c9] overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,#ff9a52_0%,#f26a10_55%,#c94f05_100%)]" />
+      <div className={`absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,#7a3d14_0%,#2a1640_50%,#140a22_100%)] transition-opacity duration-700 ${lit ? "opacity-100" : "opacity-0"}`} />
+      <div ref={box} className="relative h-full w-full">
+        {ready ? <div className="h-full w-full" dangerouslySetInnerHTML={{ __html: html }} /> : <p className="grid h-full place-items-center font-hand text-2xl text-white">{loading}</p>}
+      </div>
+      <button
+        onClick={() => setLit((v) => !v)}
+        aria-pressed={lit}
+        className="absolute right-3 top-3 flex items-center gap-2 rounded-full bg-paper px-4 py-1.5 font-display text-sm text-[#3b38c9] shadow-[3px_3px_0_#3b38c9] transition hover:-translate-y-0.5"
+      >
+        <span className={`h-2.5 w-2.5 rounded-full transition ${lit ? "bg-sun shadow-[0_0_8px_3px_#ffc53d]" : "bg-[#3b38c9]/30"}`} />
+        {lit ? offTxt : onTxt}
+      </button>
+      <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#3b38c9] px-4 py-1 font-display text-sm text-paper">↻ {hint}</span>
     </div>
   );
 }
@@ -303,6 +340,7 @@ export default function MarteShowcase() {
           <p className="mt-5 text-xl font-semibold leading-relaxed">{a.lead}</p>
           {a.body.map((p) => <p key={p.slice(0, 20)} className="mt-4 max-w-[62ch] leading-relaxed">{p}</p>)}
           <p className="mt-6 border-l-4 border-[#f26a10] pl-4 font-hand text-2xl leading-snug text-[#3b38c9]">{a.close}</p>
+          <p className="mt-6 text-sm leading-relaxed opacity-80"><span className="font-display text-base text-[#3b38c9]">{a.originT} · </span>{a.origin}</p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {t.chips.map((c) => <li key={c} className="badge badge-lg border-4 border-[#3b38c9] bg-paper px-4 py-4 font-display text-[#3b38c9]">{c}</li>)}
           </ul>
@@ -347,7 +385,7 @@ export default function MarteShowcase() {
 
       {/* Lámpara 3D + fotos vivas */}
       <div className="mx-auto mt-24 grid max-w-6xl items-start gap-10 lg:grid-cols-2">
-        <Lamp3D hint={t.drag} loading={t.loading} />
+        <Lamp3D hint={t.drag} loading={t.loading} on={t.lightOn} off={t.lightOff} />
         <div>
           <h3 className="font-display text-5xl leading-none text-[#3b38c9]">{t.lampTitle}</h3>
           <p className="mt-4 text-lg leading-relaxed">{t.lampP}</p>

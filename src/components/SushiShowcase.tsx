@@ -15,8 +15,8 @@ const tiles = [
 ];
 
 const txt = {
-  es: { title: "Sushi Vegano", tag: "Identidad de marca", desc: "Una marca de sushi vegano pensada de punta a punta: logo, packaging, stickers, indumentaria, afiches y posteos.", close: "Cerrar" },
-  en: { title: "Sushi Vegano", tag: "Brand identity", desc: "A vegan sushi brand designed end to end: logo, packaging, stickers, uniform, posters and social posts.", close: "Close" },
+  es: { title: "Sushi Vegano", tag: "Identidad de marca", desc: "Una marca de sushi vegano pensada de punta a punta: logo, packaging, stickers, indumentaria, afiches y posteos.", processT: "El proceso", process: "Fue un rebranding para la facu: a cada estudiante le tocó un rubro y a mí me tocó la comida, con la consigna de que fuera saludable y natural. Elegí el sushi y lo llevé a una propuesta vegana, fresca y divertida.", close: "Cerrar" },
+  en: { title: "Sushi Vegano", tag: "Brand identity", desc: "A vegan sushi brand designed end to end: logo, packaging, stickers, uniform, posters and social posts.", processT: "The process", process: "It was a rebranding project for university: each student got a different field, and mine was food, with the brief that it had to be healthy and natural. I chose sushi and took it to a fresh, playful vegan concept.", close: "Close" },
 };
 
 // Proyecto destacado: las piezas entran con rebote al llegar a la sección y se abren en grande al tocarlas.
@@ -52,6 +52,7 @@ export default function SushiShowcase() {
         <p className="font-hand text-3xl">{t.tag}</p>
         <h2 className="font-display text-6xl md:text-8xl leading-none">{t.title}</h2>
         <p className="mt-4 mx-auto max-w-xl text-lg">{t.desc}</p>
+        <p className="mt-4 mx-auto max-w-xl text-sm leading-relaxed opacity-80"><span className="font-display text-base">{t.processT} · </span>{t.process}</p>
       </div>
 
       {/* Stickers en movimiento */}

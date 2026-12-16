@@ -176,8 +176,8 @@ export default function CosmicCard() {
         <p className="mt-8 text-sm uppercase tracking-[.25em] text-paper/70">{t.pick}</p>
         <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6">
           {ORDER.map((i, pos) => { const x = signs[i]; return (
-            <button key={x.en} onClick={() => draw(i)} aria-pressed={sign === i} aria-label={x[lang]} title={`${x[lang]} · ${DATES[i][lang]}`}
-              className={`relative aspect-square rounded-full transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:-translate-y-1 hover:rotate-6 hover:scale-110 hover:drop-shadow-[0_0_12px_rgba(255,197,61,.55)] ${sign === i ? "scale-110 ring-4 ring-sun ring-offset-2 ring-offset-ink drop-shadow-[0_0_16px_rgba(255,197,61,.7)]" : ""} ${sign !== null && sign !== i ? "opacity-70 hover:opacity-100" : ""}`}>
+            <button key={x.en} onClick={() => draw(i)} aria-pressed={sign === i} aria-label={x[lang]} data-tip={`${x[lang]} · ${DATES[i][lang]}`}
+              className={`tooltip tooltip-top relative aspect-square rounded-full transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:-translate-y-1 hover:rotate-6 hover:scale-110 hover:drop-shadow-[0_0_12px_rgba(255,197,61,.55)] ${sign === i ? "scale-110 ring-4 ring-sun ring-offset-2 ring-offset-ink drop-shadow-[0_0_16px_rgba(255,197,61,.7)]" : ""} ${sign !== null && sign !== i ? "opacity-70 hover:opacity-100" : ""}`}>
               <img src={`/signos/${IMG[i]}.png`} alt="" loading="lazy" className="h-full w-full rounded-full object-cover" />
               <span className="absolute -left-1 -top-1 rounded-full border-2 border-sun bg-ink px-1.5 font-display text-[10px] leading-4 text-sun">{ROMAN[pos]}</span>
             </button>
