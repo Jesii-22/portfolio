@@ -85,7 +85,7 @@ export default function Intro() {
           {/* nombre enorme, se desliza a la izquierda con el scroll */}
           <div aria-hidden="true" className="absolute bottom-[6vh] left-0" style={{ transform: `translateX(${8 - hp * 55}%)` }}>
             <p className="pop whitespace-nowrap font-display text-[24vw] leading-none md:text-[16vw]" style={delay(0.9)}>
-              Jesi Marz <span className="text-tangerine">✦</span> Jesi Marz <span className="text-bubble">✦</span> Jesi Marz
+              Jesi Marz <span className="twinkle text-tangerine">✦</span> Jesi Marz <span className="twinkle text-bubble [--d:1.2s]">✦</span> Jesi Marz
             </p>
           </div>
 
@@ -96,7 +96,7 @@ export default function Intro() {
       {/* 2 · Frase que se enciende palabra por palabra */}
       <div ref={phraseRef} className={`relative bg-ink text-paper ${still ? "" : "h-[230vh]"}`}>
         <section className={`${still ? "" : "sticky top-0 h-screen"} flex flex-col items-center justify-center px-6 py-24 text-center`}>
-          <p className="font-hand text-3xl text-bubble">✦ {t.hi}</p>
+          <p className="font-hand text-3xl text-bubble"><span className="twinkle">✦</span> {t.hi}</p>
           <p className="mt-6 max-w-5xl font-display text-4xl leading-[1.15] md:text-7xl">
             {words.map((wd, i) => {
               const o = Math.min(1, Math.max(0.12, shown - i));

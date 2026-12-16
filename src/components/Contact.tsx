@@ -71,7 +71,7 @@ export default function Contact() {
   return (
     <section id="contacto" className="bg-paper px-6 pb-28 pt-24 text-ink">
       <div className="mx-auto max-w-4xl text-center">
-        <span className="badge border border-ink/30 bg-transparent px-3 py-3 text-xs uppercase tracking-[.2em]">✦ {t.open}</span>
+        <span className="badge border border-ink/30 bg-transparent px-3 py-3 text-xs uppercase tracking-[.2em]"><span className="twinkle text-tangerine">✦</span> {t.open}</span>
         <h2 className="mt-5 font-display text-6xl md:text-7xl">{t.title}</h2>
         <p className="mt-3 font-hand text-3xl opacity-80">{t.phrase}</p>
       </div>

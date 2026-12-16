@@ -11,9 +11,9 @@ import { Journey, Skills, Availability, Passion } from "../components/AboutSecti
   <section class="bg-paper text-ink px-6 pb-24">
     <div class="mx-auto max-w-5xl grid md:grid-cols-[1fr_18rem] gap-12 items-start">
       <div class="max-w-[62ch]">
-        {["p1","p2","p3","p4","p5"].map((p) => <p class="text-lg leading-relaxed mb-4" data-i18n={`about.${p}`}></p>)}
+        {["p1","p2","p3","p4","p5"].map((p, i) => <p class="about-rise text-lg leading-relaxed mb-4" style={`--i:${i}`} data-i18n={`about.${p}`}></p>)}
       </div>
-      <div class="rotate-3 bg-paper border-4 border-ink p-3 pb-14 shadow-[8px_8px_0_var(--color-ink)]">
+      <div class="about-drop rotate-3 bg-paper border-4 border-ink p-3 pb-14 shadow-[8px_8px_0_var(--color-ink)]">
         <div class="aspect-3/4 bg-sky grid place-items-center font-hand text-2xl" data-i18n="hero.photo">tu foto acá</div>
       </div>
     </div>

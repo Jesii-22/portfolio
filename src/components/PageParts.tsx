@@ -16,26 +16,91 @@ export function PageHeader({ es, en }: { es: Txt; en: Txt }) {
   );
 }
 
-// "Sobre mí" corto del inicio, lleva a la página completa
+// "Sobre mí" corto del inicio, lleva a la página completa.
+// En compu la sección se "frena": queda fija mientras scrolleás y el scroll va armando la escena
+// (círculo amarillo que se abre, título, texto, etiquetas de a una, marco de foto que cae con una notita).
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+const back = (x: number) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+
 export function AboutTeaser() {
   const { lang } = useLang();
   const t = {
-    es: { title: "Sobre mí", p: "Soy Jesica, estudiante avanzada de Tecnología Multimedial y creativa por naturaleza. Me gusta transformar ideas en proyectos con identidad propia.", chips: ["Diseño", "Redes", "Web", "3D", "Costura"], more: "Conocé más de mí →", photo: "tu foto acá" },
-    en: { title: "About me", p: "I'm Jesica, an advanced Multimedia Technology student and a creative by nature. I like turning ideas into projects with their own identity.", chips: ["Design", "Social", "Web", "3D", "Sewing"], more: "Get to know me →", photo: "your photo here" },
+    es: { title: "Sobre mí", p: "Soy Jesica, estudiante avanzada de Tecnología Multimedial y creativa por naturaleza. Me gusta transformar ideas en proyectos con identidad propia.", chips: ["Diseño", "Redes", "Web", "3D", "Costura"], more: "Conocé más de mí →", photo: "tu foto acá", note: "esta soy yo ✦" },
+    en: { title: "About me", p: "I'm Jesica, an advanced Multimedia Technology student and a creative by nature. I like turning ideas into projects with their own identity.", chips: ["Design", "Social", "Web", "3D", "Sewing"], more: "Get to know me →", photo: "your photo here", note: "that's me ✦" },
   }[lang];
+  const sec = useRef<HTMLElement>(null);
+  const [p, setP] = useState(1); // 1 = todo visible (celu, o "reducir movimiento")
+  const [pinned, setPinned] = useState(false);
+
+  useEffect(() => {
+    const desk = matchMedia("(min-width: 768px)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!desk) return;
+    setPinned(true);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = sec.current?.getBoundingClientRect();
+      if (!r) return;
+      setP(clamp01(-r.top / (r.height - innerHeight)));
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    addEventListener("scroll", on, { passive: true });
+    addEventListener("resize", on);
+    return () => { removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(raf); };
+  }, []);
+
+  // cuánto avanzó cada parte (0 a 1) según el tramo de scroll que le toca
+  const seg = (a: number, b: number) => clamp01((p - a) / (b - a));
+  const circle = seg(0, 0.22);
+  const title = seg(0.16, 0.3), text = seg(0.27, 0.4), photo = seg(0.22, 0.42), note = seg(0.42, 0.52), cta = seg(0.62, 0.72);
+
   return (
-    <section id="sobre-mi" className="bg-sun text-ink px-6 py-24">
-      <div className="mx-auto max-w-4xl grid md:grid-cols-[1fr_15rem] gap-12 items-center">
-        <div>
-          <h2 className="font-display text-6xl">{t.title}</h2>
-          <p className="text-xl leading-relaxed mt-4 max-w-[48ch]">{t.p}</p>
-          <ul className="flex flex-wrap gap-2 mt-6">
-            {t.chips.map((c) => <li key={c} className="badge badge-lg border-4 border-ink bg-paper px-4 py-4 font-display">{c}</li>)}
-          </ul>
-          <a href="/sobre-mi" className={`${btn} bg-bubble mt-8`}>{t.more}</a>
-        </div>
-        <div className="rotate-3 bg-paper border-4 border-ink p-3 pb-12 shadow-[8px_8px_0_var(--color-ink)]">
-          <div className="aspect-3/4 bg-sky grid place-items-center font-hand text-2xl">{t.photo}</div>
+    <section ref={sec} id="sobre-mi" data-no-reveal className={`relative bg-ink text-ink ${pinned ? "h-[260vh]" : ""}`}>
+      <div className={`${pinned ? "sticky top-0 h-screen" : ""} relative flex items-center overflow-hidden px-6 py-24`}>
+        {/* círculo amarillo que se abre */}
+        <div className="absolute inset-0 bg-sun" style={{ clipPath: pinned ? `circle(${circle * 110}% at 50% 55%)` : undefined }} />
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 md:grid-cols-[1fr_20rem] lg:grid-cols-[1fr_24rem]">
+          <div>
+            <h2
+              className="font-display text-7xl leading-none md:text-8xl lg:text-9xl"
+              style={{ opacity: title, transform: `translateY(${(1 - back(title)) * 70}px) rotate(${(1 - title) * -5}deg) scale(${0.85 + 0.15 * title})` }}
+            >
+              {t.title}
+            </h2>
+            <p className="mt-6 max-w-[34ch] text-2xl leading-relaxed md:text-3xl" style={{ opacity: text, transform: `translateY(${(1 - text) * 40}px)`, filter: `blur(${(1 - text) * 6}px)` }}>
+              {t.p}
+            </p>
+            <ul className="mt-8 flex flex-wrap gap-3">
+              {t.chips.map((c, i) => {
+                const k = seg(0.4 + i * 0.045, 0.47 + i * 0.045);
+                return (
+                  <li
+                    key={c}
+                    className="badge badge-lg h-auto border-4 border-ink bg-paper px-5 py-3 font-display text-lg shadow-[3px_3px_0_var(--color-ink)]"
+                    style={{ opacity: k, transform: `scale(${Math.max(0, back(k))}) rotate(${(1 - k) * (i % 2 ? 25 : -25) + (i % 2 ? 2 : -2) * k}deg)` }}
+                  >
+                    {c}
+                  </li>
+                );
+              })}
+            </ul>
+            <a href="/sobre-mi" className={`${btn} strass bg-bubble mt-10 text-xl`} style={{ opacity: cta, transform: `translateY(${(1 - back(cta)) * 30}px)` }}>
+              {t.more}
+            </a>
+          </div>
+          <div className="relative mx-auto w-64 md:w-full" style={{ opacity: photo, transform: `translateY(${(1 - back(photo)) * -260}px) rotate(${3 - (1 - photo) * 22}deg)` }}>
+            <div className="border-4 border-ink bg-paper p-3 pb-14 shadow-[10px_10px_0_var(--color-ink)]">
+              <div className="aspect-3/4 bg-sky grid place-items-center font-hand text-3xl">{t.photo}</div>
+            </div>
+            {/* notita a mano */}
+            <p
+              className="absolute -bottom-12 -left-8 -rotate-6 font-hand text-4xl text-ink md:-left-16"
+              style={{ opacity: note, transform: `scale(${0.6 + 0.4 * back(note)})` }}
+            >
+              <span className="mr-1 inline-block">↗</span>{t.note}
+            </p>
+          </div>
         </div>
       </div>
     </section>

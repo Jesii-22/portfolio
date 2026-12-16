@@ -1,4 +1,39 @@
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "../useLang";
+
+// Devuelve true cuando el elemento entra en pantalla (una sola vez). Con "reducir movimiento" se muestra todo directo.
+function useInView<T extends HTMLElement>(margin = "0px 0px -15% 0px") {
+  const ref = useRef<T>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setSeen(true);
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { rootMargin: margin });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return [ref, seen] as const;
+}
+
+// Tarjeta de experiencia: entra deslizándose y prende su puntito en la línea de tiempo
+function WorkItem({ w, i, lang }: { w: any; i: number; lang: "es" | "en" }) {
+  const [ref, seen] = useInView<HTMLLIElement>("0px 0px -20% 0px");
+  return (
+    <li ref={ref} className="relative pl-10 md:pl-12">
+      <span className={`absolute left-[3px] top-7 h-5 w-5 rounded-full border-4 border-ink transition-all duration-500 ${seen ? "scale-100 bg-tangerine shadow-[0_0_0_6px_rgba(255,106,19,.25)]" : "scale-0 bg-paper"}`} style={{ transitionDelay: "150ms" }} />
+      <div
+        className={`bg-paper border-4 border-ink rounded-2xl p-5 shadow-[6px_6px_0_var(--color-ink)] transition-all duration-700 ease-[cubic-bezier(.2,1.2,.4,1)] ${seen ? "opacity-100 translate-x-0 rotate-0" : "opacity-0 -translate-x-10 -rotate-2"}`}
+        style={{ transitionDelay: `${i * 60}ms` }}
+      >
+        <p className={`font-hand text-2xl transition-all duration-500 ${seen ? "opacity-100" : "opacity-0 translate-y-2"}`} style={{ transitionDelay: "350ms" }}>{w.when[lang]}</p>
+        <h3 className="font-display text-2xl">{w.where}</h3>
+        <p className="font-semibold">{w.role[lang]}</p>
+        <p className="mt-1">{w.desc[lang]}</p>
+      </div>
+    </li>
+  );
+}
 
 // Recorrido: experiencia y formación (resumen del CV)
 export function Journey() {
@@ -18,27 +53,49 @@ export function Journey() {
     { when: "2020 — " + (lang === "es" ? "hoy" : "present"), what: lang === "es" ? "Lic. en Tecnología Multimedial" : "BA in Multimedia Technology", where: "Universidad Maimónides" },
     { when: "2020", what: lang === "es" ? "Bachiller en Ciencias Sociales" : "High school diploma in Social Sciences", where: "Inst. Educacional Estrada" },
   ];
+  // progreso de la línea de tiempo (0 a 1) según cuánto bajaste
+  const line = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+  const [eduRef, eduIn] = useInView<HTMLDivElement>();
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setProgress(1);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = line.current?.getBoundingClientRect();
+      if (!r) return;
+      const p = (innerHeight * 0.75 - r.top) / r.height;
+      setProgress(Math.max(0, Math.min(1, p)));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+  }, []);
   return (
     <section className="bg-sun text-ink px-6 py-24">
       <div className="mx-auto max-w-5xl grid md:grid-cols-[1.4fr_1fr] gap-12">
         <div>
           <h2 className="font-display text-5xl mb-8">{lang === "es" ? "Experiencia" : "Experience"}</h2>
-          <ul className="space-y-6">
-            {work.map((w) => (
-              <li key={w.where} className="bg-paper border-4 border-ink rounded-2xl p-5 shadow-[6px_6px_0_var(--color-ink)]">
-                <p className="font-hand text-2xl">{w.when[lang]}</p>
-                <h3 className="font-display text-2xl">{w.where}</h3>
-                <p className="font-semibold">{w.role[lang]}</p>
-                <p className="mt-1">{w.desc[lang]}</p>
-              </li>
-            ))}
-          </ul>
+          <div ref={line} className="relative">
+            {/* Línea de tiempo: se va dibujando con el scroll */}
+            <span className="absolute left-[11px] top-2 bottom-2 w-1 rounded-full bg-ink/15" />
+            <span className="absolute left-[11px] top-2 w-1 origin-top rounded-full bg-ink" style={{ height: `calc((100% - 1rem) * ${progress})` }} />
+            <ul className="space-y-6">
+              {work.map((w, i) => <WorkItem key={w.where} w={w} i={i} lang={lang} />)}
+            </ul>
+          </div>
         </div>
-        <div>
+        <div ref={eduRef}>
           <h2 className="font-display text-5xl mb-8">{lang === "es" ? "Formación" : "Education"}</h2>
           <ul className="space-y-6">
-            {edu.map((e) => (
-              <li key={e.what} className="bg-bubble border-4 border-ink rounded-2xl p-5 shadow-[6px_6px_0_var(--color-ink)]">
+            {edu.map((e, i) => (
+              <li
+                key={e.what}
+                className={`bg-bubble border-4 border-ink rounded-2xl p-5 shadow-[6px_6px_0_var(--color-ink)] transition-all duration-700 ease-[cubic-bezier(.2,1.5,.4,1)] ${eduIn ? "opacity-100 translate-x-0 rotate-0" : "opacity-0 translate-x-12 rotate-6"}`}
+                style={{ transitionDelay: `${200 + i * 180}ms` }}
+              >
                 <p className="font-hand text-2xl">{e.when}</p>
                 <h3 className="font-display text-xl">{e.what}</h3>
                 <p>{e.where}</p>
@@ -70,29 +127,76 @@ const groups: { es: string; en: string; d: { es: string; en: string }; apps: App
 // Siglas cortas (con mayúscula) = todavía sin logo: se muestra la sigla
 const hasLogo = (f: string) => f === f.toLowerCase();
 
+// Título que entra letra por letra
+function LetterTitle({ text, show }: { text: string; show: boolean }) {
+  return (
+    <h2 className="font-display text-5xl md:text-6xl text-center text-sun" aria-label={text}>
+      {text.split(" ").map((word, w, all) => {
+        const before = all.slice(0, w).join("").length + w; // letras anteriores, para el retraso
+        return (
+          <span key={w} aria-hidden="true">
+            <span className="inline-block whitespace-nowrap">
+            {[...word].map((ch, i) => (
+              <span
+                key={i}
+                className={`inline-block transition-all duration-500 ease-[cubic-bezier(.2,1.6,.4,1)] ${show ? "opacity-100 translate-y-0 rotate-0" : "opacity-0 translate-y-6 -rotate-12"}`}
+                style={{ transitionDelay: `${(before + i) * 35}ms` }}
+              >
+                {ch}
+              </span>
+            ))}
+            </span>
+            {w < all.length - 1 && " "}
+          </span>
+        );
+      })}
+    </h2>
+  );
+}
+
+// Un grupo de herramientas: la tarjeta aparece y los logos se van "pegando" uno tras otro
+function SkillGroup({ g, lang }: { g: (typeof groups)[number]; lang: "es" | "en" }) {
+  const [ref, seen] = useInView<HTMLDivElement>();
+  return (
+    <div ref={ref} className={`rounded-3xl border-4 border-paper/30 p-6 transition-all duration-700 ${seen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+      <h3 className="font-display text-3xl">{g[lang]}</h3>
+      <p className="mt-2 mb-6 opacity-90">{g.d[lang]}</p>
+      <ul className="flex flex-wrap gap-x-4 gap-y-5">
+        {g.apps.map(([name, file], i) => (
+          <li
+            key={name}
+            className={`group flex w-20 flex-col items-center gap-2 text-center transition-all duration-500 ease-[cubic-bezier(.2,1.8,.4,1)] ${seen ? "opacity-100 scale-100 rotate-0" : "opacity-0 scale-0 -rotate-45"}`}
+            style={{ transitionDelay: `${300 + i * 70}ms` }}
+          >
+            <span className="relative">
+              <span className="grid h-16 w-16 place-items-center overflow-hidden rounded-2xl border-4 border-paper bg-white p-1 font-display text-2xl text-ink transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] group-hover:-translate-y-2 group-hover:-rotate-8 group-hover:scale-110 group-hover:border-sun group-hover:shadow-[0_8px_0_var(--color-sun)]">
+                {hasLogo(file) ? <img src={`/logos/apps/${file}.png`} alt="" loading="lazy" className="h-full w-full object-contain" /> : file}
+              </span>
+              {/* destello al pasar el mouse */}
+              <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-3 scale-0 text-xl text-sun opacity-0 drop-shadow-[0_0_6px_#ffc53d] transition duration-300 group-hover:scale-100 group-hover:rotate-45 group-hover:opacity-100">✦</span>
+              <span aria-hidden="true" className="pointer-events-none absolute -bottom-1 -left-3 scale-0 text-sm text-bubble opacity-0 drop-shadow-[0_0_6px_#ff9cc8] transition delay-75 duration-300 group-hover:scale-100 group-hover:opacity-100">✦</span>
+            </span>
+            <span className="text-xs leading-tight transition group-hover:text-sun">{name}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function Skills() {
   const { lang } = useLang();
+  const [ref, seen] = useInView<HTMLDivElement>();
   return (
     <section className="bg-ink text-paper px-6 py-24">
-      <h2 className="font-display text-5xl md:text-6xl text-center text-sun">{lang === "es" ? "Habilidades técnicas" : "Technical skills"}</h2>
-      <p className="font-hand text-3xl text-center text-bubble mt-2 mb-12">{lang === "es" ? "Las herramientas con las que trabajo" : "The tools I work with"}</p>
+      <div ref={ref}>
+        <LetterTitle text={lang === "es" ? "Habilidades técnicas" : "Technical skills"} show={seen} />
+        <p className={`font-hand text-3xl text-center text-bubble mt-2 mb-12 transition-all duration-700 ${seen ? "opacity-100" : "opacity-0 translate-y-3"}`} style={{ transitionDelay: "700ms" }}>
+          {lang === "es" ? "Las herramientas con las que trabajo" : "The tools I work with"}
+        </p>
+      </div>
       <div className="mx-auto max-w-5xl grid md:grid-cols-2 gap-8">
-        {groups.map((g) => (
-          <div key={g.es} className="rounded-3xl border-4 border-paper/30 p-6">
-            <h3 className="font-display text-3xl">{g[lang]}</h3>
-            <p className="mt-2 mb-6 opacity-90">{g.d[lang]}</p>
-            <ul className="flex flex-wrap gap-x-4 gap-y-5">
-              {g.apps.map(([name, file]) => (
-                <li key={name} className="flex w-20 flex-col items-center gap-2 text-center">
-                  <span className="grid h-16 w-16 place-items-center overflow-hidden rounded-2xl border-4 border-paper bg-white p-1 font-display text-2xl text-ink transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:-rotate-6 hover:scale-110">
-                    {hasLogo(file) ? <img src={`/logos/apps/${file}.png`} alt="" loading="lazy" className="h-full w-full object-contain" /> : file}
-                  </span>
-                  <span className="text-xs leading-tight">{name}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        {groups.map((g) => <SkillGroup key={g.es} g={g} lang={lang} />)}
       </div>
     </section>
   );
@@ -154,12 +258,12 @@ export function Availability() {
   }[lang];
   return (
     <section className="bg-sky text-ink px-6 py-24 text-center">
-      <span className="badge badge-lg h-auto max-w-full -rotate-2 border-4 border-ink bg-sun px-5 py-2 font-display text-base leading-tight uppercase tracking-wide md:text-lg text-ink shadow-[4px_4px_0_var(--color-ink)]">✦ {t.tag}</span>
+      <span className="strass badge badge-lg h-auto max-w-full -rotate-2 border-4 border-ink bg-sun px-5 py-2 font-display text-base leading-tight uppercase tracking-wide md:text-lg text-ink shadow-[4px_4px_0_var(--color-ink)]"><span className="twinkle relative z-2">✦</span> {t.tag}</span>
       <p className="mx-auto mt-8 max-w-[48ch] text-xl leading-relaxed">{t.p}</p>
       <p className="font-hand text-4xl mt-6">{t.phrase}</p>
       <div className="mt-8 flex flex-wrap justify-center gap-4">
         <a href="/#contacto" className="inline-block rounded-full border-4 border-ink bg-bubble px-6 py-2 font-display text-lg shadow-[4px_4px_0_var(--color-ink)] transition hover:-translate-y-1 hover:rotate-1">{t.cta}</a>
-        <a href="/cv-jesica-marz.pdf" download className="inline-block rounded-full border-4 border-ink bg-paper px-6 py-2 font-display text-lg shadow-[4px_4px_0_var(--color-ink)] transition hover:-translate-y-1 hover:-rotate-1">{t.cv}</a>
+        <a href="/cv-jesica-marz.pdf" download className="strass [--d:3s] inline-block rounded-full border-4 border-ink bg-paper px-6 py-2 font-display text-lg shadow-[4px_4px_0_var(--color-ink)] transition hover:-translate-y-1 hover:-rotate-1">{t.cv}</a>
       </div>
     </section>
   );

@@ -60,3 +60,62 @@ html.eye-cursor, html.eye-cursor * { cursor: none !important; }
 /* Flote suave de las tarjetas del carrusel */
 @keyframes bob { 50% { translate: 0 -10px; } }
 .bob { animation: bob 3s ease-in-out infinite; animation-delay: var(--d, 0s); }
+/* ✦ Brillos y strass: la firma de Jesi ✦ */
+/* .strass → un destello de luz que cruza el elemento cada tanto y al pasar el mouse, como la luz en una piedrita */
+.strass { position: relative; overflow: hidden; isolation: isolate; }
+.strass::after {
+  content: ""; position: absolute; inset: -40% auto -40% -60%; width: 45%; z-index: 1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,.0) 30%, rgba(255,255,255,.85) 50%, rgba(255,255,255,0) 70%, transparent 100%);
+  transform: skewX(-18deg); animation: strass-shine 6s ease-in-out infinite; animation-delay: var(--d, 1.5s);
+}
+.strass:hover::after { animation: strass-shine-fast .7s ease-out; }
+@keyframes strass-shine { 0%, 82% { left: -60%; } 100% { left: 130%; } }
+@keyframes strass-shine-fast { from { left: -60%; } to { left: 130%; } }
+
+/* .twinkle → la estrellita ✦ titila y brilla */
+.twinkle { display: inline-block; animation: twinkle 2.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0); filter: drop-shadow(0 0 0 transparent); }
+  50% { transform: scale(1.25) rotate(20deg); filter: drop-shadow(0 0 6px currentColor); }
+}
+
+/* Destellos que deja el cursor (los crea EyeCursor) */
+.spark { position: fixed; top: 0; left: 0; z-index: 9998; pointer-events: none; font-size: var(--s, 14px); line-height: 1;
+  text-shadow: 0 0 6px currentColor; animation: spark .8s ease-out forwards; }
+@keyframes spark {
+  from { opacity: 1; transform: translate(var(--x), var(--y)) scale(.4) rotate(0); }
+  40% { opacity: 1; transform: translate(var(--x), calc(var(--y) - 8px)) scale(1) rotate(45deg); }
+  to { opacity: 0; transform: translate(calc(var(--x) + var(--dx, 0px)), calc(var(--y) + var(--dy, -22px))) scale(.2) rotate(120deg); }
+}
+/* Sobre mí: los párrafos suben uno por uno y el marco de la foto cae y se pega como un sticker */
+@keyframes about-rise { from { opacity: 0; transform: translateY(26px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes about-drop {
+  0% { opacity: 0; transform: translateY(-80px) rotate(-14deg) scale(1.08); }
+  60% { opacity: 1; transform: translateY(6px) rotate(2deg) scale(1); }
+  100% { opacity: 1; transform: none; }
+}
+.about-rise { animation: about-rise .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--intro) + .35s + var(--i, 0) * .14s); }
+.about-drop { animation: about-drop 1s cubic-bezier(.2, 1.1, .4, 1) both; animation-delay: calc(var(--intro) + .2s); }
+/* Proyectos: imán suave + número de proyecto (lo activa el script de proyectos.astro) */
+html.snap-proyectos { scroll-snap-type: y proximity; }
+html.snap-proyectos .proyecto { position: relative; scroll-snap-align: start; }
+html.snap-proyectos .proyecto > astro-island > section, html.snap-proyectos .proyecto > section { transform-origin: 50% 0; will-change: transform; }
+.proyecto-num {
+  position: absolute; top: 1.5rem; left: 1.5rem; z-index: 5; pointer-events: none; opacity: 0;
+  border-radius: 999px; background: var(--color-ink); color: var(--color-paper); padding: .25rem .85rem;
+  font-family: var(--font-display); font-size: .8rem; letter-spacing: .15em; transition: opacity .3s;
+}
+
+/* Aparición al bajar (la activa el script del Layout) */
+html.rv [data-rv]:not([data-in]) { opacity: 0; }
+[data-rv="title"][data-in="1"] { animation: rv-title .8s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: var(--rvd, 0s); }
+[data-rv="rise"][data-in="1"] { animation: rv-rise .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--rvd, 0s); }
+[data-rv="pop"][data-in="1"] { animation: rv-pop .9s cubic-bezier(.2, 1.5, .4, 1) both; animation-delay: var(--rvd, 0s); }
+@keyframes rv-title { from { opacity: 0; transform: translateY(40px) rotate(-4deg) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes rv-rise { from { opacity: 0; transform: translateY(28px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes rv-pop { from { opacity: 0; transform: translateY(70px) rotate(var(--rvr, -7deg)) scale(.75); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .about-rise, .about-drop { animation: none; }
+  .strass::after, .twinkle { animation: none; }
+  .spark { display: none; }
+}

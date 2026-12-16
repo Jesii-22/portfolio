@@ -64,5 +64,82 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astr
       apply(localStorage.getItem("lang") || "es");
       window.addEventListener("lang-change", (e) => apply((e as CustomEvent<string>).detail));
     </script>
+    <script is:inline>
+      // ✦ Aparición al bajar: títulos que saltan, textos que suben, cartas que se pegan como stickers.
+      // Solo agrega atributos (no cambia el contenido), así no interfiere con los componentes.
+      (() => {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+        document.documentElement.classList.add("rv");
+        const skip = (el) => !el || el.closest(".modal, .loader, nav, [data-no-reveal]") || el.hasAttribute("data-rv") || el.hasAttribute("aria-label")
+          || getComputedStyle(el).animationName !== "none" || el.closest("#intro");
+        // Si el elemento es "display: contents" (las islas de Astro), se usa su primer hijo
+        const real = (el) => { while (el && getComputedStyle(el).display === "contents") el = el.firstElementChild; return el; };
+        const tag = (el, kind, delay = 0, extra) => {
+          el = real(el);
+          if (skip(el)) return;
+          el.dataset.rv = kind;
+          el.style.setProperty("--rvd", delay + "s");
+          if (extra) el.style.setProperty("--rvr", extra);
+        };
+        const tilt = (i) => ((i % 2 ? 1 : -1) * (4 + (i % 3) * 2)) + "deg";
+        const idx = (el) => [...el.parentElement.children].indexOf(el);
+        const free = (el) => { el = real(el); return el && !el.parentElement.closest("[data-rv]"); };
+        document.querySelectorAll("section").forEach((sec) => {
+          sec.querySelectorAll("h2").forEach((h) => {
+            tag(h, "title");
+            // los textos que siguen al título suben un poquito después
+            let n = h.nextElementSibling, k = 0;
+            while (n && k < 3) { if (n.tagName === "P") tag(n, "rise", 0.15 + k * 0.12); n = n.nextElementSibling; k++; }
+          });
+        });
+        // Cartas de "Mis universos": se pegan una tras otra, cada una con su inclinación
+        document.querySelectorAll("#universos .grid > *").forEach((c, i) => tag(c, "pop", i * 0.12, tilt(i)));
+        // Proyectos: cada bloque grande aparece al llegar
+        document.querySelectorAll("#proyectos-mezcla section > div > *").forEach((b) => { if (!b.querySelector("h2")) tag(b, "rise", 0.1); });
+        // Carrusel de trabajos y carta cósmica
+        document.querySelectorAll("#trabajos > :not(h2):not(p)").forEach((b) => tag(b, "rise", 0.2));
+        document.querySelectorAll("#carta-cosmica .grid > button").forEach((b, i) => tag(b, "pop", 0.2 + i * 0.04, tilt(i)));
+        document.querySelectorAll("#carta-cosmica > * > *").forEach((b) => { if (!b.querySelector("h2")) tag(b, "rise", 0.1); });
+        // Marcos de foto y tarjetas con sombra grande: caen como stickers
+        document.querySelectorAll('section [class*="shadow-[8px_8px_0"]').forEach((f, i) => { if (free(f)) tag(f, "pop", 0.25, tilt(i + 1)); });
+        // Etiquetas (chips) y botones redondos: saltan uno tras otro
+        document.querySelectorAll('section .badge, section a[class*="rounded-full"][class*="border-4"], section button[class*="rounded-full"][class*="border-4"]').forEach((b) => {
+          if (free(b)) tag(b, "pop", 0.2 + Math.min(idx(real(b)), 8) * 0.08, tilt(idx(real(b))));
+        });
+        // El resto de los textos sueltos suben suavemente
+        document.querySelectorAll("section p").forEach((t) => { if (free(t) && t.textContent.trim().length < 400) tag(t, "rise", 0.1 + Math.min(idx(t), 5) * 0.12); });
+
+        const colors = ["#ffc53d", "#ff9cc8", "#ffffff", "#7ea6d8", "#ff6a13"];
+        const sparkle = (el) => {
+          const r = el.getBoundingClientRect();
+          for (let k = 0; k < 4; k++) {
+            const s = document.createElement("span");
+            s.className = "spark";
+            s.textContent = "✦";
+            s.style.color = colors[(k + Math.floor(Math.random() * 5)) % 5];
+            s.style.setProperty("--x", (r.left + Math.random() * Math.min(r.width, 420)) + "px");
+            s.style.setProperty("--y", (r.top + Math.random() * 20 - 10) + "px");
+            s.style.setProperty("--dx", (Math.random() * 40 - 20) + "px");
+            s.style.setProperty("--dy", (-20 - Math.random() * 30) + "px");
+            s.style.setProperty("--s", (12 + Math.random() * 12) + "px");
+            s.style.animationDelay = (0.25 + k * 0.08) + "s";
+            s.addEventListener("animationend", () => s.remove());
+            document.body.appendChild(s);
+          }
+        };
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const el = e.target;
+            io.unobserve(el);
+            el.dataset.in = "1";
+            if (el.dataset.rv === "title") sparkle(el);
+            // al terminar se sacan los estilos de la animación, para no pisar los del diseño
+            el.addEventListener("animationend", () => { el.dataset.in = "done"; }, { once: true });
+          });
+        }, { rootMargin: "0px 0px -12% 0px" });
+        document.querySelectorAll("[data-rv]").forEach((el) => io.observe(el));
+      })();
+    </script>
   </body>
 </html>
