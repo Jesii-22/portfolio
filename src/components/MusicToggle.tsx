@@ -164,14 +164,14 @@ export default function MusicToggle() {
       aria-pressed={on}
       aria-label={label}
       title={label}
-      className="flex h-[42px] items-center gap-2 rounded-full border-2 border-ink bg-bubble px-3 font-display text-sm text-ink shadow-[3px_3px_0_var(--color-ink)] transition hover:-translate-y-0.5"
+      className="flex h-10.5 items-center gap-2 rounded-full border-2 border-ink bg-bubble px-3 font-display text-sm text-ink shadow-[3px_3px_0_var(--color-ink)] transition hover:-translate-y-0.5"
     >
       {/* barritas de ecualizador: se mueven cuando suena */}
-      <span aria-hidden="true" className="flex h-4 items-end gap-[3px]">
+      <span aria-hidden="true" className="flex h-4 items-end gap-0.75">
         {[0, 1, 2].map((i) => (
           <span
             key={i}
-            className={`w-[3px] rounded-full bg-ink ${on ? "music-bar" : ""}`}
+            className={`w-0.75 rounded-full bg-ink ${on ? "music-bar" : ""}`}
             style={{ height: on ? undefined : "4px", animationDelay: `${i * -0.35}s` }}
           />
         ))}

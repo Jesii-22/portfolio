@@ -155,8 +155,8 @@ export default function CosmicCard() {
   return (
     <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[auto_1fr]">
       {/* La carta */}
-      <div className="mx-auto h-[32rem] w-72 [perspective:1200px]">
-        <div className="relative h-full w-full transition-transform duration-700 ease-[cubic-bezier(.3,1.3,.5,1)] [transform-style:preserve-3d]" style={{ transform: flipped ? "rotateY(180deg)" : "none" }}>
+      <div className="mx-auto h-128 w-72 perspective-distant">
+        <div className="relative h-full w-full transition-transform duration-700 ease-[cubic-bezier(.3,1.3,.5,1)] transform-3d" style={{ transform: flipped ? "rotateY(180deg)" : "none" }}>
           {/* Dorso */}
           <div className={`${face} grid place-items-center overflow-hidden bg-[radial-gradient(circle_at_50%_40%,#3a2266,#1d1030_70%)] shadow-[8px_8px_0_var(--color-sun)]`}>
             <div className="absolute inset-3 rounded-2xl border-2 border-sun/60" />
