@@ -96,6 +96,18 @@ html.eye-cursor, html.eye-cursor * { cursor: none !important; }
 }
 .about-rise { animation: about-rise .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--intro) + .35s + var(--i, 0) * .14s); }
 .about-drop { animation: about-drop 1s cubic-bezier(.2, 1.1, .4, 1) both; animation-delay: calc(var(--intro) + .2s); }
+/* Foto que cambia: al pasar el mouse aparece la otra (en celu se alternan solas) */
+.swap { position: relative; }
+.swap img { display: block; }
+.swap .swap-b { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; }
+.swap:hover .swap-b { opacity: 1; }
+.swap-spark { opacity: 0; scale: .3; rotate: -30deg; transition: opacity .35s, scale .45s cubic-bezier(.2, 1.8, .4, 1), rotate .45s; }
+.swap:hover .swap-spark { opacity: 1; scale: 1; rotate: 0deg; }
+@keyframes swap-auto { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .swap .swap-b { animation: swap-auto 7s ease-in-out infinite; }
+}
+
 /* Proyectos: imán suave + número de proyecto (lo activa el script de proyectos.astro) */
 html.snap-proyectos { scroll-snap-type: y proximity; }
 html.snap-proyectos .proyecto { position: relative; scroll-snap-align: start; }

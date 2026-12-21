@@ -91,8 +91,15 @@ export function AboutTeaser() {
           </div>
           <div className="relative mx-auto w-64 md:w-full" style={{ opacity: photo, transform: `translateY(${(1 - back(photo)) * -260}px) rotate(${3 - (1 - photo) * 22}deg)` }}>
             <div className="border-4 border-ink bg-paper p-3 pb-14 shadow-[10px_10px_0_var(--color-ink)]">
-              <div className="aspect-3/4 bg-sky grid place-items-center font-hand text-3xl">{t.photo}</div>
+              <div className="swap">
+                <img src="/jesi/jesi-foto.jpg" alt={lang === "es" ? "Foto de Jesica" : "Photo of Jesica"} className="aspect-3/4 w-full object-cover" />
+                <img src="/jesi/jesi-foto-rosa.jpg" alt="" aria-hidden="true" loading="lazy" className="swap-b aspect-3/4 w-full object-cover" />
+                <span aria-hidden="true" className="swap-spark absolute right-3 top-3 text-3xl text-sun drop-shadow-[0_0_8px_#ffc53d]">✦</span>
+                <span aria-hidden="true" className="swap-spark absolute bottom-4 left-4 text-xl text-paper drop-shadow-[0_0_6px_#fff] [transition-delay:.1s]">✦</span>
+              </div>
             </div>
+            <span aria-hidden="true" className="twinkle absolute -right-4 -top-5 text-4xl text-paper drop-shadow-[0_0_8px_#fff]">✦</span>
+            <span aria-hidden="true" className="twinkle absolute -left-5 top-1/3 text-2xl text-tangerine [--d:1s]">✦</span>
             {/* notita a mano */}
             <p
               className="absolute -bottom-12 -left-8 -rotate-6 font-hand text-4xl text-ink md:-left-16"
