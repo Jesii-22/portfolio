@@ -237,7 +237,7 @@ export function ContactLine() {
 export function Passion() {
   const { lang } = useLang();
   const t = {
-    es: { p: "Fuera de la pantalla también coso: prendas, vestidos, carteras y algo de cuero.", say: "Hablemos" },
+    es: { p: "Fuera de la pantalla también coso: prendas, vestidos, carteras....", say: "Hablemos" },
     en: { p: "Away from the screen I also sew: clothes, dresses, bags and a bit of leather.", say: "Let's talk" },
   }[lang];
   return (
