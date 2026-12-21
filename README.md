@@ -96,29 +96,6 @@ public/
   cv-jesica-marz.pdf, logo.png, favicon.png, og.png
 ```
 
----
-
-## Cómo correrlo en tu compu
-
-Necesitás tener instalado [Node.js](https://nodejs.org) (versión 20 o más nueva).
-
-```bash
-npm install        # instala todo (solo la primera vez)
-npm run dev        # abre el sitio en http://localhost:4321 y se actualiza al guardar
-npm run build      # arma la versión final en la carpeta dist/
-npm run preview    # muestra esa versión final para revisarla
-```
-
-Para publicar los cambios en Vercel:
-
-```bash
-git add .
-git commit -m "Descripción del cambio"
-git push
-```
-
----
-
 ## Cómo agregar contenido
 
 - **Un trabajo de gráfica:** creá una carpeta en `public/trabajos/grafica/nombre-del-trabajo/` con las fotos `1.jpg`, `2.jpg`… y sus miniaturas `1-t.jpg`, `2-t.jpg`… (y videos `v1.mp4` con portada `v1-t.jpg`, si hay). Después sumalo a la lista `works` en `src/components/GraficaShowcase.tsx`, indicando cuántas fotos (`n`) y videos (`v`) tiene.
@@ -149,4 +126,4 @@ git push
 
 ---
 
-Hecho por Jesica Marzeniuk · *Creativity has no limits* ✦
+Hecho por Jesica Marzeniuk ·
