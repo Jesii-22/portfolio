@@ -217,25 +217,3 @@ export function ProjectsTeaser() {
     </section>
   );
 }
-
-// Lugar para los próximos trabajos (se completa a medida que los vayamos cargando)
-export function MoreProjects() {
-  const { lang } = useLang();
-  const cats = [
-    ["/iconos/redes.png", "Redes y video", "Social & video"],
-  ];
-  return (
-    <section id="mas" className="px-6 py-24">
-      <h2 className="font-display text-5xl text-sun text-center">{lang === "es" ? "Más proyectos" : "More projects"}</h2>
-      <p className="font-hand text-3xl text-bubble text-center mt-2 mb-12">{lang === "es" ? "Próximamente" : "Coming soon"}</p>
-      <div className="mx-auto max-w-5xl grid grid-cols-2 md:grid-cols-3 gap-6">
-        {cats.map(([emoji, es, en], i) => (
-          <div key={es} className="rounded-3xl border-4 border-dashed border-paper/50 p-6 h-56 flex flex-col justify-between rotate-(--r)" style={{ ["--r" as string]: `${i % 2 ? 2 : -2}deg` }}>
-            <img src={emoji} alt="" className="h-24 w-24 object-contain" />
-            <span className="font-display text-2xl">{lang === "es" ? es : en}</span>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}

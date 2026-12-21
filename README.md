@@ -15,7 +15,7 @@ Reúne mi trabajo en gráfica, redes y video, diseño web y UX/UI, identidad de 
 | **Mínimo 3 componentes de una UI Library** | **DaisyUI 5**, con 4 componentes: **modal** (ver fotos en grande), **badge** (etiquetas), **card** (tarjetas, incluida la variante horizontal `card-side`) y **tooltip** (globitos de ayuda). | Ver la tabla de abajo |
 | **Responsive con Tailwind** | Tailwind CSS v4 en todo el sitio, con breakpoints `sm` / `md` / `lg`. En el celular cambian la navegación (menú hamburguesa), las grillas y la disposición de cada sección. | Todos los componentes, `src/styles/global.css` |
 | **Al menos una API externa** | Dos APIs en la **carta cósmica**: la **Art Institute of Chicago API** (busca una obra de arte relacionada con cada signo) y **The Color API** (arma una paleta de colores para el signo). | `src/components/CosmicCard.tsx` |
-| **Libertad de diseño** | Diseño propio, colorido y con animaciones: entrada con scroll, cartas que se dan vuelta, carruseles, visor 3D con botón para prender la luz, orden al azar de proyectos y versión en español e inglés. | Todo el sitio |
+| **Libertad de diseño** | Diseño propio, colorido y con animaciones: entrada con scroll, secciones que aparecen al bajar, brillos y destellos tipo strass, cartas que se dan vuelta, carruseles, visor 3D con botón para prender la luz, orden al azar de proyectos y versión en español e inglés. | Todo el sitio |
 | **Deploy en Vercel o Netlify** | Publicado en **Vercel**. Cada `git push` a este repositorio actualiza el sitio solo. | Link de arriba |
 
 ### Componentes de DaisyUI
@@ -92,6 +92,7 @@ public/
   trabajos/     → fotos y videos de cada proyecto (una carpeta por proyecto)
   logos/        → logos de contacto y de herramientas
   signos/       → ilustraciones de los signos
+  jesi/         → mi foto (normal y versión rosa para el efecto al pasar el mouse)
   cv-jesica-marz.pdf, logo.png, favicon.png, og.png
 ```
 
@@ -126,6 +127,17 @@ git push
 - **Textos:** cada componente tiene sus textos arriba de todo, en español (`es`) e inglés (`en`).
 
 > **Ojo con los nombres de archivo:** usá siempre minúsculas y sin espacios. Windows no distingue mayúsculas, pero Vercel sí: `Foto.jpg` y `foto.jpg` son archivos distintos para la web.
+
+---
+
+## Animaciones y brillos
+
+- **Al bajar:** títulos, textos, etiquetas y botones aparecen con un pequeño salto. Lo maneja un único script en `Layout.astro` que solo agrega atributos (no toca el contenido de los componentes); los estilos están en `global.css` (`[data-rv]`).
+- **Sobre mí (inicio):** en compu la sección se "frena" y el scroll va armando la escena: círculo amarillo, título, texto, etiquetas de a una y la foto que cae.
+- **Sobre mí (página):** los párrafos suben uno por uno, la experiencia se dibuja como línea de tiempo y los logos de habilidades se van "pegando".
+- **Proyectos:** en compu cada proyecto entra como una tarjeta que se agranda, con un imán suave y su número (por ejemplo "03 / 08").
+- **Mi foto:** estilo película con un toque de risografía; al pasar el mouse cambia a duotono rosa con destellos (en celu se alterna sola).
+- **Brillos:** el cursor de ojo turco deja destellos ✦, las estrellitas titilan y algunos botones tienen un reflejo tipo strass.
 
 ---
 
