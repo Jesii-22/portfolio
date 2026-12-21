@@ -49,7 +49,7 @@ DaisyUI se activa como plugin de Tailwind en `src/styles/global.css` (`@plugin "
 - Resumen de "Sobre mí".
 - "Mis universos": cartas de tarot que se dan vuelta.
 - Collage de proyectos con botón "Mezclar".
-- Carrusel de trabajos.
+- Carrusel de trabajos: en compu se mueve solo y se arrastra con el mouse; en el celu se desliza con el dedo y se acomoda tarjeta por tarjeta.
 - Carta cósmica (APIs externas).
 - Contacto por sector (personal, MARTE estudio y La Mancha Publicidad).
 
@@ -66,13 +66,14 @@ DaisyUI se activa como plugin de Tailwind en `src/styles/global.css` (`@plugin "
 - Cierre con disponibilidad laboral y contacto.
 
 **Sobre mí** (`src/pages/sobre-mi.astro`)
-- Presentación, recorrido, habilidades técnicas con logos, disponibilidad, CV descargable y contacto.
+- Presentación, recorrido, habilidades técnicas con logos, mi playlist de Spotify ("Lo que escucho mientras diseño"), disponibilidad, CV descargable y contacto.
 
 **En todas las páginas** (`src/layouts/Layout.astro`)
 - Pantalla de carga breve (solo la primera visita).
 - Menú hamburguesa con proyectos por rubro.
 - Botón de idioma ES / EN.
 - Cursor de ojo turco (solo con mouse).
+- Botón de música de fondo (arriba a la derecha), apagado al entrar.
 - Vista previa al compartir el link en redes.
 
 ---
@@ -114,6 +115,8 @@ public/
 - **Sobre mí (página):** los párrafos suben uno por uno, la experiencia se dibuja como línea de tiempo y los logos de habilidades se van "pegando".
 - **Proyectos:** en compu cada proyecto entra como una tarjeta que se agranda, con un imán suave y su número (por ejemplo "03 / 08").
 - **Mi foto:** estilo película con un toque de risografía; al pasar el mouse cambia a duotono rosa con destellos (en celu se alterna sola).
+- **Música de fondo:** una melodía propia tipo lo-fi que el navegador genera en el momento con Web Audio (`MusicToggle.tsx`), así no hay archivo pesado ni derechos de autor. Arranca apagada porque los navegadores no dejan sonar sin un toque; recuerda si la dejaste prendida y se apaga sola si ponés play en Spotify.
+- **Playlist de Spotify:** reproductor oficial de Spotify en "Sobre mí" (`Playlist` en `AboutSections.tsx`). Sin sesión de Spotify se escuchan 30 segundos de cada tema.
 - **Brillos:** el cursor de ojo turco deja destellos ✦, las estrellitas titilan y algunos botones tienen un reflejo tipo strass.
 
 ---

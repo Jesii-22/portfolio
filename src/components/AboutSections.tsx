@@ -202,6 +202,54 @@ export function Skills() {
   );
 }
 
+// Playlist de Spotify: "Lo que escucho mientras diseño".
+// Si alguien toca el reproductor, se apaga la música de fondo para que no suenen las dos juntas.
+const PLAYLIST = "37i9dQZF1EIY7oh4Qh01nW";
+export function Playlist() {
+  const { lang } = useLang();
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [ref, seen] = useInView<HTMLDivElement>();
+  useEffect(() => {
+    // al hacer clic dentro del reproductor, la ventana pierde el foco y el foco pasa al iframe
+    const onBlur = () => setTimeout(() => {
+      if (document.activeElement === frame.current) window.dispatchEvent(new Event("music-pause"));
+    }, 0);
+    addEventListener("blur", onBlur);
+    return () => removeEventListener("blur", onBlur);
+  }, []);
+  const t = {
+    es: { title: "Lo que escucho mientras diseño", sub: "Mi banda sonora creativa", note: "Sin sesión de Spotify se escuchan 30 segundos de cada tema." },
+    en: { title: "What I listen to while I design", sub: "My creative soundtrack", note: "Without a Spotify session you hear 30 seconds of each song." },
+  }[lang];
+  return (
+    <section className="bg-bubble text-ink px-6 py-24">
+      <div ref={ref} className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1fr_1.2fr]">
+        <div className="text-center md:text-left">
+          <h2 className="font-display text-5xl leading-none md:text-6xl">{t.title}</h2>
+          <p className="mt-3 font-hand text-3xl"><span className="twinkle">♪</span> {t.sub}</p>
+          <p className="mt-6 text-sm opacity-70">{t.note}</p>
+        </div>
+        <div className={`relative transition-all duration-700 ease-[cubic-bezier(.2,1.4,.4,1)] ${seen ? "opacity-100 rotate-2" : "opacity-0 translate-y-10 rotate-6"}`}>
+          <div className="overflow-hidden rounded-3xl border-4 border-ink bg-ink shadow-[8px_8px_0_var(--color-ink)]">
+            <iframe
+              ref={frame}
+              title={t.title}
+              src={`https://open.spotify.com/embed/playlist/${PLAYLIST}?utm_source=generator&theme=0`}
+              width="100%"
+              height="352"
+              loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              className="block"
+            />
+          </div>
+          <span aria-hidden="true" className="twinkle absolute -left-4 -top-5 text-4xl text-sun drop-shadow-[0_0_8px_#ffc53d]">✦</span>
+          <span aria-hidden="true" className="twinkle absolute -bottom-4 -right-3 text-2xl text-paper drop-shadow-[0_0_6px_#fff] [--d:1.2s]">✦</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // Lo que hace fuera de la pantalla (se menciona, no se muestra)
 // Contacto chiquito y delicado (cierre de Sobre mí y de Proyectos)
 const myContact = [

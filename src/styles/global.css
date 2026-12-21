@@ -96,6 +96,11 @@ html.eye-cursor, html.eye-cursor * { cursor: none !important; }
 }
 .about-rise { animation: about-rise .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--intro) + .35s + var(--i, 0) * .14s); }
 .about-drop { animation: about-drop 1s cubic-bezier(.2, 1.1, .4, 1) both; animation-delay: calc(var(--intro) + .2s); }
+/* Botón de música: barritas de ecualizador */
+@keyframes music-bar { 0%, 100% { height: 4px; } 50% { height: 16px; } }
+.music-bar { animation: music-bar .9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .music-bar { animation: none; height: 10px; } }
+
 /* Foto que cambia: al pasar el mouse aparece la otra (en celu se alternan solas) */
 .swap { position: relative; }
 .swap img { display: block; }

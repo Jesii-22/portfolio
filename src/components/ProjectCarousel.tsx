@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "../useLang";
 
 const colors = ["#ff6a13", "#ffc53d", "#ff9cc8", "#7ea6d8", "#7a4a24"];
@@ -13,16 +13,18 @@ const base = [
 ].map(([es, en, img, href, work], i) => ({ es, en, img, href, work, color: colors[i % colors.length] }));
 const loop = [...base, ...base]; // duplicado para el scroll infinito
 
-// Carrusel infinito: deriva solo y se puede arrastrar.
-// - Con mouse: arrastre propio con inercia, se frena al pasar el mouse.
-// - En el celular: se desliza con el dedo de forma nativa (así no se traba al scrollear la página).
-// - Solo se mueve mientras está en pantalla.
+// Carrusel de trabajos.
+// - En compu: infinito, deriva solo, se arrastra con el mouse (con inercia) y se frena al pasar el mouse.
+// - En el celu: quieto, se desliza con el dedo y se acomoda tarjeta por tarjeta.
+//   Sin movimiento automático ni "saltos": en iOS eso hacía rebotar la página y dejaba el carrusel vacío.
 export default function ProjectCarousel() {
   const { lang } = useLang();
   const el = useRef<HTMLDivElement>(null);
   const s = useRef({ down: false, x: 0, left: 0, lastX: 0, v: 0, moved: 0, hover: false, touch: false, visible: false });
+  const [touchMode, setTouchMode] = useState(false);
 
   useEffect(() => {
+    if (matchMedia("(hover: none)").matches) { setTouchMode(true); return; } // celu: carrusel nativo, sin deriva
     const node = el.current!;
     const st = s.current;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -69,7 +71,7 @@ export default function ProjectCarousel() {
     <div
       ref={el}
       data-grab
-      className="flex gap-8 overflow-x-auto px-6 py-10 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className={`flex gap-8 overflow-x-auto px-6 py-10 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${touchMode ? "snap-x snap-mandatory overscroll-x-contain scroll-px-6" : ""}`}
       style={{ scrollBehavior: "auto" }}
       onPointerDown={(e) => {
         if (e.pointerType !== "mouse") return;
@@ -88,13 +90,13 @@ export default function ProjectCarousel() {
       onPointerLeave={(e) => { end(); if (e.pointerType === "mouse") s.current.hover = false; }}
       onPointerEnter={(e) => { if (e.pointerType === "mouse") s.current.hover = true; }}
     >
-      {loop.map((w, i) => (
+      {(touchMode ? base : loop).map((w, i) => (
         <a
           key={i}
           href={w.href}
           draggable={false}
           onClick={(e) => { if (s.current.moved > 6) e.preventDefault(); }}
-          className="bob group shrink-0 w-72 rounded-3xl border-4 border-ink p-5 flex flex-col gap-4 text-ink shadow-[8px_8px_0_var(--color-ink)] rotate-(--r) transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:rotate-0 hover:scale-110 hover:-translate-y-4"
+          className={`${touchMode ? "snap-center" : "bob"} group shrink-0 w-72 rounded-3xl border-4 border-ink p-5 flex flex-col gap-4 text-ink shadow-[8px_8px_0_var(--color-ink)] rotate-(--r) transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] hover:rotate-0 hover:scale-110 hover:-translate-y-4`}
           style={{ background: w.color, ["--r" as string]: `${i % 2 ? 3 : -3}deg`, ["--d" as string]: `${(i % 5) * -0.6}s` }}
         >
           <span className="relative block aspect-4/5 w-full -rotate-2 overflow-hidden rounded-2xl border-4 border-ink bg-paper shadow-[4px_4px_0_var(--color-ink)] transition duration-300 ease-[cubic-bezier(.3,1.8,.5,1)] group-hover:rotate-0">
