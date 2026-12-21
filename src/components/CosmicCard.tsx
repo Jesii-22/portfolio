@@ -4,7 +4,7 @@ import { signs } from "../horoscope";
 
 // "Tu carta cósmica": elegís tu signo y se da vuelta una carta con
 // una obra de arte relacionada a tu signo (API del Museo de Arte de Cleveland, con Chicago de respaldo),
-// la luna de hoy (calculada), tu frase y una paleta de colores (The Color API).
+// la luna de hoy (calculada), tu frase y una paleta de colores a partir del color del signo (The Color API).
 
 type Art = { url: string; title: string; artist: string; origin: string; date: string };
 const rand = (n: number) => Math.floor(Math.random() * n);
@@ -94,13 +94,16 @@ async function fetchArt(q: string): Promise<Art | null> {
 }
 
 // API externa 2: paleta de colores a partir del color del signo (si falla, se arma una acá)
-const MODES = ["analogic", "triad", "analogic-complement", "quad"];
+// La paleta siempre parte del color del signo: tonos del mismo color (monocromática)
+// más su color vecino en el círculo cromático (análoga). Ej.: Leo → marrón, naranjas y amarillo.
+const scheme = async (hex: string, mode: string, count: number) => {
+  const json = await (await fetch(`https://www.thecolorapi.com/scheme?hex=${hex}&mode=${mode}&count=${count}&format=json`)).json();
+  return json.colors.map((c: any) => c.hex.value as string) as string[];
+};
 async function fetchPalette(hex: string): Promise<string[]> {
   try {
-    const mode = MODES[rand(MODES.length)];
-    const json = await (await fetch(`https://www.thecolorapi.com/scheme?hex=${hex}&mode=${mode}&count=5&format=json`)).json();
-    const colors = json.colors.map((c: any) => c.hex.value as string);
-    if (colors.length === 5) return colors;
+    const [mono, near] = await Promise.all([scheme(hex, "monochrome", 4), scheme(hex, "analogic", 3)]);
+    if (mono.length === 4 && near.length >= 2) return [mono[0], mono[1], `#${hex.toUpperCase()}`, mono[3], near[1]];
   } catch {}
   const n = parseInt(hex, 16);
   const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
