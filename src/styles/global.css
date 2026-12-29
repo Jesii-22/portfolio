@@ -56,6 +56,13 @@ body { font-family: var(--font-body); background: var(--color-ink); color: var(-
 
 /* Cursor de ojo turco (solo con mouse) */
 html.eye-cursor, html.eye-cursor * { cursor: none !important; }
+/* Con una ventana emergente abierta (brief, modales) vuelve la flechita normal:
+   la ventana se dibuja por encima de todo y taparía el ojito */
+html.eye-cursor:has(dialog[open]) .eye-dot { display: none; }
+html.eye-cursor:has(dialog[open]) * { cursor: auto !important; }
+html.eye-cursor:has(dialog[open]) :is(a, button, label, select, summary, [role="button"], input[type="file"]) { cursor: pointer !important; }
+html.eye-cursor:has(dialog[open]) :is(input:not([type="file"]), textarea) { cursor: text !important; }
+html.eye-cursor:has(dialog[open]) canvas { cursor: crosshair !important; }
 
 /* Flote suave de las tarjetas del carrusel */
 @keyframes bob { 50% { translate: 0 -10px; } }

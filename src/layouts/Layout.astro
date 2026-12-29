@@ -71,6 +71,45 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astr
       window.addEventListener("lang-change", (e) => apply((e as CustomEvent<string>).detail));
     </script>
     <script is:inline>
+      // Links a una sección (#contacto, #marte…): algunas partes de la página cambian de alto al cargarse,
+      // así que después de bajar se vuelve a ubicar la sección por si quedó corrida.
+      (() => {
+        const fix = (id) => {
+          let n = 0;
+          const t = setInterval(() => {
+            const el = document.getElementById(id);
+            if (el && Math.abs(el.getBoundingClientRect().top) > 4) el.scrollIntoView({ behavior: "instant", block: "start" });
+            if (++n >= 6) clearInterval(t);
+          }, 250);
+        };
+        const go = (id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          let last = -1, still = 0;
+          const wait = setInterval(() => {
+            still = Math.abs(scrollY - last) < 1 ? still + 1 : 0;
+            last = scrollY;
+            if (still >= 2) { clearInterval(wait); fix(id); }
+          }, 120);
+        };
+        document.addEventListener("click", (e) => {
+          const a = e.target.closest && e.target.closest('a[href*="#"]');
+          if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+          const url = new URL(a.href, location.href);
+          const same = url.origin === location.origin && url.pathname.replace(/\/$/, "") === location.pathname.replace(/\/$/, "");
+          const id = decodeURIComponent(url.hash.slice(1));
+          if (!same || !id || !document.getElementById(id)) return;
+          e.preventDefault();
+          history.pushState(null, "", "#" + id);
+          document.documentElement.style.overflow = "";
+          requestAnimationFrame(() => go(id));
+        });
+        // Llegando desde otra página con #algo en la dirección
+        if (location.hash.length > 1) addEventListener("load", () => fix(decodeURIComponent(location.hash.slice(1))));
+      })();
+    </script>
+    <script is:inline>
       // ✦ Aparición al bajar: títulos que saltan, textos que suben, cartas que se pegan como stickers.
       // Solo agrega atributos (no cambia el contenido), así no interfiere con los componentes.
       (() => {
