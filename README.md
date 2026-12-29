@@ -12,9 +12,9 @@ Reúne mi trabajo en gráfica, redes y video, diseño web y UX/UI, identidad de 
 | Requisito | Cómo se resolvió | Dónde está |
 |---|---|---|
 | **AstroJS como base** | Astro 5. Cada página es un archivo `.astro`, y las partes interactivas son componentes de React que Astro carga solo cuando hacen falta ("islas"). | `src/pages/`, `astro.config.mjs` |
-| **Mínimo 3 componentes de una UI Library** | **DaisyUI 5**, con 4 componentes: **modal** (ver fotos en grande), **badge** (etiquetas), **card** (tarjetas, incluida la variante horizontal `card-side`) y **tooltip** (globitos de ayuda). | Ver la tabla de abajo |
+| **Mínimo 3 componentes de una UI Library** | **DaisyUI 5**, con 3 componentes: **modal** (ver fotos en grande), **badge** (etiquetas) y **card** (tarjetas, incluida la variante horizontal `card-side`). | Ver la tabla de abajo |
 | **Responsive con Tailwind** | Tailwind CSS v4 en todo el sitio, con breakpoints `sm` / `md` / `lg`. En el celular cambian la navegación (menú hamburguesa), las grillas y la disposición de cada sección. | Todos los componentes, `src/styles/global.css` |
-| **Al menos una API externa** | Dos APIs en la **carta cósmica**: la **API del Museo de Arte de Cleveland** (busca una obra de arte real relacionada con cada signo; si no responde, prueba con la del Art Institute of Chicago) y **The Color API** (arma una paleta de colores para el signo). | `src/components/CosmicCard.tsx` |
+| **Al menos una API externa** | En la versión que presenté en el final, la "carta cósmica" usaba dos APIs: la del Museo de Arte de Cleveland (una obra según el signo) y The Color API (una paleta). Después del final la saqué para dejar el portfolio más profesional. | — |
 | **Libertad de diseño** | Diseño propio, colorido y con animaciones: entrada con scroll, secciones que aparecen al bajar, brillos y destellos tipo strass, cartas que se dan vuelta, carruseles, visor 3D con botón para prender la luz, orden al azar de proyectos y versión en español e inglés. | Todo el sitio |
 | **Deploy en Vercel o Netlify** | Publicado en **Vercel**. Cada `git push` a este repositorio actualiza el sitio solo. | Link de arriba |
 
@@ -25,7 +25,6 @@ Reúne mi trabajo en gráfica, redes y video, diseño web y UX/UI, identidad de 
 | `modal` | Ver fotos y videos en grande | `GraficaShowcase`, `MarteShowcase`, `SushiShowcase`, `AmorModernoShowcase` |
 | `badge` | Etiquetas de categorías, roles y disponibilidad | `GraficaShowcase`, `MarteShowcase`, `RedesShowcase`, `AboutSections`, `Contact`, `PageParts`, `AmorModernoShowcase` |
 | `card` / `card-side` | Tarjetas de contenido y filas de contacto | `AmorModernoShowcase`, `Contact` |
-| `tooltip` | Nombre y fechas de cada signo al pasar el mouse | `CosmicCard` |
 
 DaisyUI se activa como plugin de Tailwind en `src/styles/global.css` (`@plugin "daisyui"`).
 
@@ -50,7 +49,6 @@ DaisyUI se activa como plugin de Tailwind en `src/styles/global.css` (`@plugin "
 - "Mis universos": cartas de tarot que se dan vuelta.
 - Collage de proyectos con botón "Mezclar".
 - Carrusel de trabajos: en compu se mueve solo y se arrastra con el mouse; en el celu se desliza con el dedo y se acomoda tarjeta por tarjeta.
-- Carta cósmica (APIs externas).
 - Contacto por sector (personal, MARTE estudio y La Mancha Publicidad).
 
 **Proyectos** (`src/pages/proyectos.astro`)
@@ -74,6 +72,7 @@ DaisyUI se activa como plugin de Tailwind en `src/styles/global.css` (`@plugin "
 - Botón de idioma ES / EN.
 - Cursor de ojo turco (solo con mouse).
 - Botón de música de fondo (arriba a la derecha), apagado al entrar.
+- **Brief para clientes** (`BriefModal.tsx`): los botones "¿Arrancamos tu proyecto?" (en Contacto) y "Contame tu proyecto" (en "Abierta a nuevas oportunidades") abren una ventana emergente con 7 preguntas: nombre y WhatsApp, qué busca, qué necesita, estilo con imágenes de referencia, colores (paleta libre o código HEX/RGB), plazo y presupuesto, e idea. Al final abre WhatsApp con todo el mensaje armado para mandármelo.
 - Vista previa al compartir el link en redes.
 
 ---
@@ -88,13 +87,11 @@ src/
   styles/       → global.css: colores, fuentes, animaciones y DaisyUI
   i18n.ts       → textos en español e inglés
   useLang.ts    → recuerda el idioma elegido
-  horoscope.ts  → signos y frases de la carta cósmica
 public/
   trabajos/     → fotos y videos de cada proyecto (una carpeta por proyecto)
   logos/        → logos de contacto y de herramientas
-  signos/       → ilustraciones de los signos
   jesi/         → mi foto (normal y versión rosa para el efecto al pasar el mouse)
-  cv-jesica-marz.pdf, logo.png, favicon.png, og.png
+  cv-jesica-marz.pdf, llms.txt, logo.png, favicon.png, og.png
 ```
 
 ## Cómo agregar contenido
@@ -118,6 +115,12 @@ public/
 - **Música de fondo:** una melodía propia tipo lo-fi que el navegador genera en el momento con Web Audio (`MusicToggle.tsx`), así no hay archivo pesado ni derechos de autor. Arranca apagada porque los navegadores no dejan sonar sin un toque; recuerda si la dejaste prendida y se apaga sola si ponés play en Spotify.
 - **Playlist de Spotify:** reproductor oficial de Spotify en "Sobre mí" (`Playlist` en `AboutSections.tsx`). Sin sesión de Spotify se escuchan 30 segundos de cada tema.
 - **Brillos:** el cursor de ojo turco deja destellos ✦, las estrellitas titilan y algunos botones tienen un reflejo tipo strass.
+
+---
+
+## Para que me encuentren las IA
+
+`public/llms.txt` es un resumen del portfolio en texto simple (quién soy, servicios, experiencia, proyectos y contacto) pensado para asistentes de IA como ChatGPT, Claude o Perplexity. Sigue la propuesta de [llmstxt.org](https://llmstxt.org). Si cambian mis datos o sumo proyectos, hay que actualizarlo ahí.
 
 ---
 

@@ -65,8 +65,8 @@ function Row({ c, i, lang }: { c: (typeof cards)[number]; i: number; lang: "es" 
 export default function Contact() {
   const { lang } = useLang();
   const t = {
-    es: { title: "Contacto", open: "Abierta a nuevas oportunidades", phrase: "¿Tenés una idea? Hagamos que tome forma." },
-    en: { title: "Contact", open: "Open to new opportunities", phrase: "Got an idea? Let's give it shape." },
+    es: { title: "Contacto", open: "Abierta a nuevas oportunidades", phrase: "¿Tenés una idea? Hagamos que tome forma.", brief: "¿Arrancamos tu proyecto? ✦", briefSub: "Respondé unas preguntitas y me llega todo por WhatsApp" },
+    en: { title: "Contact", open: "Open to new opportunities", phrase: "Got an idea? Let's give it shape.", brief: "Shall we start your project? ✦", briefSub: "Answer a few quick questions and it all reaches me on WhatsApp" },
   }[lang];
   return (
     <section id="contacto" className="bg-paper px-6 pb-28 pt-24 text-ink">
@@ -74,6 +74,9 @@ export default function Contact() {
         <span className="badge border border-ink/30 bg-transparent px-3 py-3 text-xs uppercase tracking-[.2em]"><span className="twinkle text-tangerine">✦</span> {t.open}</span>
         <h2 className="mt-5 font-display text-6xl md:text-7xl">{t.title}</h2>
         <p className="mt-3 font-hand text-3xl opacity-80">{t.phrase}</p>
+        {/* abre el brief para clientes (BriefModal) */}
+        <button type="button" data-brief className="strass mt-8 rounded-full border-4 border-ink bg-sun px-8 py-4 font-display text-xl text-ink shadow-[6px_6px_0_var(--color-ink)] transition hover:-translate-y-1 hover:-rotate-1 md:text-2xl">{t.brief}</button>
+        <p className="mt-3 text-sm opacity-70">{t.briefSub}</p>
       </div>
       <div className="mx-auto mt-14 max-w-4xl border-b border-ink/15">
         {cards.map((c, i) => <Row key={c.name} c={c} i={i} lang={lang} />)}

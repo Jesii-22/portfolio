@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import LangToggle from "../components/LangToggle";
 import MusicToggle from "../components/MusicToggle";
+import BriefModal from "../components/BriefModal";
 import EyeCursor from "../components/EyeCursor";
 import Nav from "../components/Nav";
 import Logo from "../components/Logo.astro";
@@ -19,6 +20,8 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astr
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- Resumen del sitio para asistentes de IA (llmstxt.org) -->
+    <link rel="describedby" type="text/markdown" href="/llms.txt" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#f7eddc" />
     <!-- Vista previa al compartir -->
@@ -52,6 +55,8 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astr
     <EyeCursor client:load />
     <Nav client:load />
     <div class="fixed top-4 right-4 z-50 flex items-center gap-2"><MusicToggle client:load /><LangToggle client:load /></div>
+    <!-- Brief para clientes: ventana emergente que se abre con los botones data-brief -->
+    <BriefModal client:idle />
     <slot />
     <script>
       import { dict } from "../i18n";
@@ -97,10 +102,8 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astr
         document.querySelectorAll("#universos .grid > *").forEach((c, i) => tag(c, "pop", i * 0.12, tilt(i)));
         // Proyectos: cada bloque grande aparece al llegar
         document.querySelectorAll("#proyectos-mezcla section > div > *").forEach((b) => { if (!b.querySelector("h2")) tag(b, "rise", 0.1); });
-        // Carrusel de trabajos y carta cósmica
+        // Carrusel de trabajos
         document.querySelectorAll("#trabajos > :not(h2):not(p)").forEach((b) => tag(b, "rise", 0.2));
-        document.querySelectorAll("#carta-cosmica .grid > button").forEach((b, i) => tag(b, "pop", 0.2 + i * 0.04, tilt(i)));
-        document.querySelectorAll("#carta-cosmica > * > *").forEach((b) => { if (!b.querySelector("h2")) tag(b, "rise", 0.1); });
         // Marcos de foto y tarjetas con sombra grande: caen como stickers
         document.querySelectorAll('section [class*="shadow-[8px_8px_0"]').forEach((f, i) => { if (free(f)) tag(f, "pop", 0.25, tilt(i + 1)); });
         // Etiquetas (chips) y botones redondos: saltan uno tras otro

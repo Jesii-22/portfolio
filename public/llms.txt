@@ -1,0 +1,44 @@
+# Jesica Marzeniuk (Jesi Marz) — Diseñadora multimedial
+
+> Diseñadora multimedial de Buenos Aires, Argentina. Estudiante de la Licenciatura en Tecnología Multimedial (Universidad Maimónides): ya terminó todas las materias y solo le falta la tesis. Más de 5 años de experiencia en diseño gráfico y audiovisual, redes sociales y coordinación. Trabaja de forma freelance y está abierta a nuevas oportunidades en comunicación, marketing digital, diseño, gestión, audiovisual y redes sociales, entre otras áreas.
+> Multimedia designer based in Buenos Aires, Argentina. Multimedia Technology student (all courses completed, thesis pending). 5+ years in graphic and audiovisual design, social media and project coordination. Works freelance and is open to new opportunities in communication, digital marketing, design, management, audiovisual and social media.
+
+Estilo: visual, colorido y con mucha identidad propia. Portfolio "Still becoming".
+
+## Servicios
+
+- Identidad de marca: logos, sistemas visuales, packaging y piezas de marca.
+- Redes sociales y video: estrategia, contenido, carruseles, reels y edición de video.
+- Gráfica y cartelería: carteles, lonas corpóreas, ploteo de vidrieras y vehículos.
+- Diseño web y UX/UI: sitios, interfaces y prototipos en Figma y Adobe XD.
+- Impresión 3D: decoración, iluminación y piezas personalizadas con su estudio MARTE.
+
+## Experiencia
+
+- La Mancha Publicidad — Diseñadora multimedia y atención al cliente (desde 2019).
+- Coopteba Matanza — Prensa, comunicación, diseño y asistencia de dirección (desde 2022).
+- Thunder Fitness Club — Social media manager y coordinadora operativa (2024–2025).
+- MARTE estudio — Cofundadora, estudio de impresión 3D.
+
+## Herramientas
+
+Photoshop, Illustrator, Premiere, After Effects, Figma, Adobe XD, Canva, CapCut, Meta Ads, HTML, CSS, JavaScript, React, Next.js, WordPress, Notion, Trello, Google Workspace, Office e IA generativa (ChatGPT, Gemini, Claude).
+
+## Portfolio
+
+- [Inicio](https://porfoliojmarz.vercel.app/): presentación, áreas de trabajo y trabajos destacados.
+- [Proyectos](https://porfoliojmarz.vercel.app/proyectos): todos los proyectos con fotos, videos y prototipos.
+- [Sushi Vegano](https://porfoliojmarz.vercel.app/proyectos#sushi): identidad de marca y packaging.
+- [Redes y video](https://porfoliojmarz.vercel.app/proyectos#redes): cuentas reales de clientes, reels y carruseles.
+- [Palabreándonos](https://porfoliojmarz.vercel.app/proyectos#palabreandonos): diseño web.
+- [UnderRock](https://porfoliojmarz.vercel.app/proyectos#underrock): UX/UI y prototipo de app.
+- [Gráfica y cartelería](https://porfoliojmarz.vercel.app/proyectos#grafica): más de 25 trabajos reales para comercios.
+- [MARTE estudio](https://porfoliojmarz.vercel.app/proyectos#marte): impresión 3D, iluminación y pedidos personalizados.
+- [Sobre mí](https://porfoliojmarz.vercel.app/sobre-mi): recorrido, experiencia y habilidades.
+- [CV en PDF](https://porfoliojmarz.vercel.app/cv-jesica-marz.pdf)
+
+## Contacto
+
+- Email: jesimarzeniuk@gmail.com
+- WhatsApp: +54 9 11 2644-4064
+- Instagram: [@jesii.marz](https://instagram.com/jesii.marz)

@@ -4,7 +4,6 @@ import Logo from "../components/Logo.astro";
 import Intro from "../components/Intro";
 import TarotCard from "../components/TarotCard";
 import ProjectCarousel from "../components/ProjectCarousel";
-import CosmicCard from "../components/CosmicCard";
 import Contact from "../components/Contact";
 import { AboutTeaser, ProjectsTeaser } from "../components/PageParts";
 
@@ -46,11 +45,6 @@ const universes = [
     <h2 class="font-display text-6xl px-6" data-i18n="work.title">Trabajos</h2>
     <p class="font-hand text-3xl px-6 mb-10" data-i18n="work.hint">Arrastrá para explorar</p>
     <ProjectCarousel client:visible />
-  </section>
-
-  <!-- CARTA CÓSMICA (APIs externas: Art Institute of Chicago + The Color API) -->
-  <section id="carta-cosmica" class="bg-ink text-paper px-6 py-24">
-    <CosmicCard client:visible />
   </section>
 
   <!-- CONTACTO por sectores -->
